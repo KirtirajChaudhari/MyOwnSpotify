@@ -22,8 +22,12 @@
     "typecheck": "tsc",
     "format": "prettier --write web server scripts shared tests desktop mobile/index.js mobile/prepare.cjs package.json",
     "check": "prettier --check web server scripts shared tests desktop mobile/index.js mobile/prepare.cjs package.json && npm run lint && npm run typecheck",
-    "verify": "npm run build && npm run check && npm test && npm run e2e && npm run media && npm run offline && npm run multi && node tests/publishing.js && npm run quality && npm run evaluate",
-    "desktop": "npm run build && node node_modules/electron/install.js && node scripts/desktop.js"
+    "verify": "npm run build && npm run check && npm test && npm run e2e && npm run media && npm run offline && npm run multi && node tests/publishing.js && npm run catalogue && npm run quality && npm run evaluate",
+    "desktop": "npm run build && node node_modules/electron/install.js && node scripts/desktop.js",
+    "catalogue": "node tests/catalogue.js",
+    "catalogue:live": "node tests/catalogue.js --live",
+    "starter": "node scripts/starter.js",
+    "sample": "node scripts/sample-sources.js"
   },
   "dependencies": {
     "cookie": "2.0.2",

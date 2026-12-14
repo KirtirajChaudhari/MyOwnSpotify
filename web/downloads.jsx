@@ -71,9 +71,14 @@ export function DownloadButton({ t }) {
     task = tasks[t.id];
   if (!t.offline)
     return (
-      <button type="button" disabled>
-        Streaming only
-      </button>
+      <>
+        <button type="button" disabled>
+          Streaming only
+        </button>
+        <p class="calm">
+          The licence or the source's terms do not allow offline copies.
+        </p>
+      </>
     );
   if (done)
     return (

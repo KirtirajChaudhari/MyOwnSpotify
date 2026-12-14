@@ -14,7 +14,7 @@ export function serve({
   const server = createServer(async (req, res) => {
     res.setHeader(
       "Content-Security-Policy",
-      "default-src 'self'; connect-src 'self' https://upload.wikimedia.org; media-src 'self' blob:; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'",
+      "default-src 'self'; connect-src 'self' https://upload.wikimedia.org https://archive.org https://*.archive.org; media-src 'self' blob: https://upload.wikimedia.org https://archive.org https://*.archive.org https://*.jamendo.com; img-src 'self' blob: data: https://archive.org https://*.archive.org https://*.jamendo.com; style-src 'self' 'unsafe-inline'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'",
     );
     res.setHeader("X-Content-Type-Options", "nosniff");
     res.setHeader("Referrer-Policy", "no-referrer");

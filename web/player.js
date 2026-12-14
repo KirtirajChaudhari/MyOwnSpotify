@@ -1,7 +1,8 @@
 import { fetchTrack } from "../shared/commons.js";
 import { queue, edit } from "../shared/queue.js";
 import { get } from "idb-keyval";
-import { demos } from "../shared/catalog.js";
+import { starter, demos } from "../shared/catalog.js";
+import { recommend } from "../shared/discovery.js";
 export async function request(path, body) {
   const r = await fetch("/api/" + path, {
     signal: AbortSignal.timeout(path === "scan" ? 600000 : 8000),
@@ -24,8 +25,11 @@ export async function request(path, body) {
 export const me = await request("me").catch(() => ({}));
 const scope = me.name ? "account." + me.name : "timbra";
 export const storageKey = (id) => (scope === "timbra" ? id : scope + ":" + id);
-export const state = JSON.parse(localStorage.getItem(scope) || "null") || {
-  q: queue(demos.map((t) => t.id)),
+// Developer samples can also be switched on for the whole device, which is
+// how the automated suites reach the synthesised fixtures.
+const deviceSamples = localStorage.getItem("timbra.devSamples") === "1";
+export const state = {
+  q: queue((deviceSamples ? demos : starter).map((t) => t.id)),
   likes: [],
   lists: [],
   files: [],
@@ -35,7 +39,19 @@ export const state = JSON.parse(localStorage.getItem(scope) || "null") || {
   downloads: [],
   events: [],
   words: {},
+  devSamples: deviceSamples,
+  ...JSON.parse(localStorage.getItem(scope) || "null"),
 };
+// Synthesised samples are developer fixtures. Hide them from installs that
+// started on 0.1.0 without deleting anything else the listener kept.
+if (
+  !state.devSamples &&
+  state.q.items.length &&
+  state.q.items.every((e) => e.id.startsWith("demo"))
+) {
+  state.q = queue(starter.map((t) => t.id));
+}
+export const isSample = (id) => /^demo\d/.test(id);
 export const p = {
   status: "idle",
   playing: false,
@@ -47,7 +63,8 @@ export const p = {
 };
 export const current = () => state.q.items[state.q.index]?.id;
 export const find = (id) =>
-  p.index?.get(id) || {
+  p.index?.get(id) ||
+  p.online?.get(id) || {
     id,
     title: "Unavailable",
     artist: "Reconnect or restore this track",
@@ -64,7 +81,25 @@ let timer,
   last = 0,
   lastWrite = 0;
 export const frequencies = [60, 170, 500, 1400, 4000, 10000];
+// Keep open-catalogue metadata for everything the listener holds on to, so
+// queues, likes and playlists still resolve after a reload.
+function keepRemote() {
+  const ids = new Set([
+    ...state.q.items.map((e) => e.id),
+    ...state.likes,
+    ...state.downloads,
+    ...state.lists.flatMap((l) => l.entries.map((e) => e.id)),
+    ...state.events.slice(-200).map((e) => e.id),
+  ]);
+  const kept = {};
+  for (const id of ids) {
+    const t = p.online?.get(id) || state.remote?.[id];
+    if (t) kept[id] = t;
+  }
+  state.remote = kept;
+}
 export function save() {
+  keepRemote();
   try {
     localStorage.setItem(scope, JSON.stringify(state));
   } catch {
@@ -168,10 +203,34 @@ export function play(ids, index = 0) {
   if (shuffle) edit(state.q, "shuffle");
   return load(true);
 }
+// Continue after the queue ends with tracks that are playable right now:
+// nothing already queued, no samples, online sources only when online.
+function keepPlaying() {
+  const queued = new Set(state.q.items.map((e) => e.id));
+  const pool = p.tracks.filter(
+    (t) =>
+      !queued.has(t.id) &&
+      !isSample(t.id) &&
+      !t.unavailable &&
+      (t.kind !== "open" || navigator.onLine),
+  );
+  return recommend(pool, state, null, 5).map(({ t, reason }) => ({
+    ...t,
+    reason,
+  }));
+}
 export function command(action, value) {
   const result = edit(state.q, action, value);
   if (result === "load" || result === "prepare")
     return load(result === "load" && (action !== "remove" || p.playing));
+  if (result === "stop" && action === "ended" && state.autoplay !== false) {
+    const more = keepPlaying();
+    if (more.length) {
+      for (const t of more) edit(state.q, "append", t.id);
+      notice("Keep playing is on · " + more[0].reason);
+      return command("next");
+    }
+  }
   if (result === "stop") {
     audio?.pause();
     p.status = "ended";
@@ -223,10 +282,37 @@ export async function load(run = false) {
       const blob = await fetchTrack(t, p.controller.signal);
       if (rev !== revision) return;
       src = url = URL.createObjectURL(blob);
+    } else if (t.kind === "open") {
+      // Recheck rights at the moment of use. If the source cannot be reached,
+      // the audio request itself decides.
+      const check = await fetch(
+        "/api/catalog/check?" +
+          new URLSearchParams({ provider: t.provider, id: t.id, url: t.url }),
+        {
+          signal: AbortSignal.any([
+            p.controller.signal,
+            AbortSignal.timeout(4000),
+          ]),
+        },
+      )
+        .then((r) => (r.ok ? r.json() : null))
+        .catch(() => null);
+      if (rev !== revision) return;
+      if (check && !check.available) {
+        state.remote[t.id] = { ...t, unavailable: check.reason };
+        throw Error(check.reason + " It stays in your playlists.");
+      }
+      if (check?.track)
+        Object.assign(t, {
+          rights: check.track.rights,
+          unavailable: undefined,
+        });
     }
     if (!src) throw Error("Source unavailable. Reconnect or skip.");
     const a = new Audio();
     audio = a;
+    // Remote sources must allow CORS, or Web Audio would output silence.
+    if (/^https:/.test(src)) a.crossOrigin = "anonymous";
     a.preload = "auto";
     a.volume = state.volume;
     last = pos;
@@ -278,7 +364,11 @@ export async function load(run = false) {
           case "error":
             p.status = "failed";
             p.playing = false;
-            notice("Source unavailable. Retry or skip.");
+            notice(
+              t.kind === "open"
+                ? `${t.title} did not load from its source. Check your connection, retry or skip.`
+                : "Source unavailable. Retry or skip.",
+            );
             break;
           case "timeupdate": {
             const delta = a.currentTime - last;
@@ -324,6 +414,7 @@ export async function load(run = false) {
         title: t.title,
         artist: t.artist,
         album: t.album,
+        artwork: t.cover ? [{ src: t.cover }] : [],
       });
     if (run) {
       connect();

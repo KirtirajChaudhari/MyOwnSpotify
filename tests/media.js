@@ -14,6 +14,7 @@ const browser = await chromium.launch({
 const context = await browser.newContext();
 const origin = "http://127.0.0.1:" + server.address().port + "/";
 await context.addInitScript(() => {
+  localStorage.setItem("timbra.devSamples", "1");
   const C = Audio;
   window.Audio = class extends C {
     constructor() {
@@ -53,7 +54,7 @@ try {
   await page.evaluate(async () => {
     await navigator.serviceWorker.ready;
   });
-  await click("Try the demo");
+  await click("Play developer samples");
   await signal();
   await click("Next");
   await click("Next");

@@ -1,5 +1,5 @@
 import { useState } from "preact/hooks";
-import { state as s, p, save, play, find, notice } from "./player.js";
+import { state as s, p, save, play, find, notice, isSample } from "./player.js";
 import { aggregate, recommend } from "../shared/discovery.js";
 export function Picks() {
   const tracks = p.tracks;
@@ -43,7 +43,11 @@ export function Picks() {
 }
 export function Stats() {
   const [year, setYear] = useState(new Date().getFullYear());
-  const stats = aggregate(s.events, year);
+  // Developer samples never count as listening.
+  const stats = aggregate(
+    s.events.filter((e) => s.devSamples || !isSample(e.id)),
+    year,
+  );
   const artists = new Map(),
     albums = new Map();
   for (const [id, n] of stats.top) {
@@ -125,12 +129,20 @@ export function Preferences() {
                   lists: s.lists,
                   follows: s.follows,
                   events: s.events,
-                  tracks: p.tracks.map(({ id, title, artist, album }) => ({
-                    id,
-                    title,
-                    artist,
-                    album,
-                  })),
+                  tracks: p.tracks.map(
+                    ({ id, title, artist, album, rights }) => ({
+                      id,
+                      title,
+                      artist,
+                      album,
+                      ...(rights && {
+                        licence: rights.licence,
+                        licenceUrl: rights.licenceUrl,
+                        source: rights.source,
+                        attribution: rights.attribution,
+                      }),
+                    }),
+                  ),
                 }),
               ],
               { type: "application/json" },

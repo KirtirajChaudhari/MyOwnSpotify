@@ -1,4 +1,6 @@
 import { peerClient, feedKey } from "./feed.js";
+import { describe, federated, recheck } from "./providers.js";
+import { artist } from "./metadata.js";
 import { liveService } from "./live.js";
 import { Worker } from "node:worker_threads";
 import { parseCookie, stringifySetCookie } from "cookie";
@@ -105,6 +107,34 @@ export function api(
             }
           : {},
       );
+    // Open catalogue data is public. On a network-facing instance it still
+    // needs a session so the server is not an anonymous search relay.
+    if (path === "catalog/sources" && !write) return json(res, describe());
+    if (path === "catalog/search" && !write) {
+      check(session || !secure, 401, "Sign in again");
+      const q = String(url.searchParams.get("q") || "")
+        .trim()
+        .slice(0, 120);
+      check(q.length >= 2, 400, "Type at least two characters");
+      const ids = String(url.searchParams.get("sources") || "").split(",");
+      return json(res, await federated(q, ids));
+    }
+    if (path === "catalog/artist" && !write) {
+      check(session || !secure, 401, "Sign in again");
+      return json(res, await artist(url.searchParams.get("name")));
+    }
+    if (path === "catalog/check" && !write) {
+      check(session || !secure, 401, "Sign in again");
+      const p = url.searchParams;
+      return json(
+        res,
+        await recheck({
+          provider: p.get("provider"),
+          id: p.get("id"),
+          url: p.get("url"),
+        }),
+      );
+    }
     const remote =
       !write &&
       feedKey(req, feedSecret) &&

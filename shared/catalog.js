@@ -1,3 +1,7 @@
+import { repairText, splitArtists } from "./names.js";
+// Real starter recordings verified at build time (scripts/starter.js).
+export const starter = typeof STARTER === "undefined" ? [] : STARTER;
+// Synthesised developer samples. Hidden unless Developer samples is on.
 export const demos = [
   ["Amber Drift", "Mira Vale", "Afterglow", 86, 50, "Downtempo"],
   ["Tidal Bloom", "North Pier", "Blue Hour", 108, 53, "Electronic"],
@@ -23,13 +27,33 @@ export const demos = [
 export function tags(id, { common: c, format: f }, name) {
   if (!f.duration || !Number.isFinite(f.duration) || !f.codec)
     throw Error("Missing duration or codec");
-  const clean = (s, fallback) => String(s || fallback).slice(0, 300);
+  // Repair mis-decoded text; keep a flag when it cannot be repaired.
+  const flags = [];
+  const clean = (s, fallback, field) => {
+    const r = repairText(String(s || fallback).slice(0, 300));
+    if (r.status !== "ok") flags.push(field + ":" + r.status);
+    return r.text;
+  };
+  const artist = clean(c.artist, "Unknown artist", "artist");
   return {
     id,
-    title: clean(c.title, name.replace(/\.[^.]+$/, "")),
-    artist: clean(c.artist, "Unknown artist"),
-    album: clean(c.album, "Loose tracks"),
-    albumArtist: clean(c.albumartist, c.artist || "Unknown artist"),
+    title: clean(c.title, name.replace(/\.[^.]+$/, ""), "title"),
+    artist,
+    artists:
+      c.artists?.length > 1
+        ? c.artists.map((a) => repairText(a).text)
+        : splitArtists(artist),
+    album: clean(c.album, "Loose tracks", "album"),
+    // Credits with roles, so a composer search finds songs whose artist tag
+    // lists only the singers.
+    composer: c.composer?.length
+      ? c.composer.map((x) => repairText(x).text).join("; ")
+      : undefined,
+    lyricist: c.lyricist?.length
+      ? c.lyricist.map((x) => repairText(x).text).join("; ")
+      : undefined,
+    albumArtist: clean(c.albumartist, artist, "albumArtist"),
+    ...(flags.length && { flags }),
     disc: c.disk?.no || 1,
     no: c.track?.no || 1,
     genre: c.genre?.[0],

@@ -13,16 +13,19 @@ export const commons = {
   offline: true,
   sha: "d6ff6cafd3025db2e2215b32e3e7e6411fa08a8d2e0fca7c3353b5a4a82523a5",
 };
+// Open-catalogue files can be long; fixed demo and starter files are small.
+const limit = 150000000;
 export async function fetchTrack(t, signal) {
-  if (!t.offline || !t.sha) throw Error("Offline permission missing");
+  if (!t.offline) throw Error("No offline permission for this source");
   const r = await fetch(t.url, {
     signal: AbortSignal.any([signal, AbortSignal.timeout(30000)]),
-    redirect: "error",
+    // Archive downloads redirect to storage nodes; the page CSP limits hosts.
+    redirect: t.kind === "open" ? "follow" : "error",
     credentials: "omit",
     referrerPolicy: "no-referrer",
   });
   if (r.status === 429) throw Error("Source rate limited. Try later.");
-  if (!r.ok || Number(r.headers.get("content-length")) > 8000000)
+  if (!r.ok || Number(r.headers.get("content-length")) > limit)
     throw Error("Source unavailable");
   const parts = [];
   let size = 0;
@@ -31,15 +34,16 @@ export async function fetchTrack(t, signal) {
     const { value, done } = await reader.read();
     if (done) break;
     size += value.length;
-    if (size > 8000000) {
+    if (size > limit) {
       await reader.cancel();
       throw Error("Recording too large");
     }
     parts.push(value);
   }
   const blob = new Blob(parts, {
-    type: t.kind === "demo" ? "audio/wav" : "audio/ogg",
+    type: r.headers.get("content-type") || "audio/ogg",
   });
+  if (!t.sha) return blob;
   const digest = await crypto.subtle.digest(
     "SHA-256",
     await blob.arrayBuffer(),

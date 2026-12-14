@@ -6,6 +6,9 @@ COPY public public
 COPY scripts scripts
 COPY web web
 COPY shared shared
+COPY server server
+COPY docs/catalogue/starter-manifest.json docs/catalogue/starter-manifest.json
+# Fetches and checksums the starter recordings. Needs network at build time.
 RUN npm run build && npm prune --omit=dev --ignore-scripts
 FROM node:22.22.0-bookworm-slim
 WORKDIR /app

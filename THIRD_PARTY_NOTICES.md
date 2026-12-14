@@ -47,7 +47,8 @@ No fonts are bundled. The interface uses the platform's system UI font.
 
 | Item | Origin | Status |
 | --- | --- | --- |
-| `demo0.wav`–`demo4.wav` | Synthesised at build time by `scripts/music.js` | Original works with separate proposed CC0 1.0 dedication pending owner review. The demo artists and album names are fictional. |
+| Starter collection (`dist/st*.*`) | Real recordings by their named artists, fetched at build time from Wikimedia Commons and the Internet Archive | CC0, CC BY or CC BY-SA, per track. The full list with titles, artists, licences, source pages, attribution text and SHA-256 checksums is in `docs/catalogue/starter-manifest.json`, which is the authoritative notice for these recordings. Attribution is also shown in the app. |
+| `demo0.wav`–`demo4.wav` (developer samples, hidden by default) | Synthesised at build time by `scripts/music.js` | Original works with separate proposed CC0 1.0 dedication pending owner review. The demo artists and album names are fictional. |
 | `art*.svg`, `hero.svg` | Generated at build time by `scripts/art.js` | Original works with separate proposed CC0 1.0 dedication pending owner review |
 | "Wikipedia guitar solo" by Leechfoot | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Wikipedia_guitar_solo.ogg) | CC0 1.0. Fetched on user action and checked against a SHA-256 hash. It is not bundled with the web build. |
 

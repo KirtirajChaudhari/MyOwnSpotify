@@ -19,6 +19,7 @@ async function start(offline = false) {
   page = await ctx.newPage();
   page.setDefaultTimeout(7000);
   await page.addInitScript(() => {
+    localStorage.setItem("timbra.devSamples", "1");
     const A = Audio;
     window.Audio = class extends A {
       constructor() {
@@ -77,7 +78,7 @@ try {
   await click("Play release");
   await page.getByRole("button", { name: "Retry" }).waitFor();
   await click("Home");
-  await click("Try the demo");
+  await click("Play developer samples");
   await page.waitForFunction(
     () => window.a && a.currentTime > 0.55 && !a.paused,
   );

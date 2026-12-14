@@ -40,7 +40,18 @@ import {
   MoreHorizontal,
   ArrowRight,
 } from "lucide-preact";
-import { demos, release } from "../shared/catalog.js";
+import { demos, starter, release } from "../shared/catalog.js";
+import { arrange } from "../shared/shelves.js";
+import {
+  Credit,
+  SourceSettings,
+  SourceStates,
+  WhereFrom,
+  BringHistory,
+  ArtistInfo,
+  sourceName,
+  useOnline,
+} from "./catalogue.jsx";
 import { search, lyrics, fold } from "../shared/find.js";
 import {
   state as s,
@@ -58,6 +69,7 @@ import {
   frequencies,
   notice,
   save,
+  isSample,
 } from "./player.js";
 import { add, remove } from "./files.js";
 import "./style.css";
@@ -74,6 +86,29 @@ const flip = (list, id) => {
   save();
 };
 const uid = () => crypto.randomUUID();
+const origins = {
+  file: "On this device",
+  starter: "Starter collection",
+  server: "Your server",
+  peer: "Shared server",
+  demo: "Developer sample",
+  commons: "Wikimedia Commons",
+};
+const origin = (t) =>
+  t.kind === "open" ? sourceName(t.provider) : origins[t.kind] || "Unavailable";
+const indian = [
+  "Hindi",
+  "Marathi",
+  "Tamil",
+  "Bhojpuri",
+  "Gujarati",
+  "Santali",
+  "Bengali",
+  "Kannada",
+  "Telugu",
+  "Malayalam",
+  "Punjabi",
+];
 const routes = [
   ["home", "Home", House],
   ["search", "Search", Search],
@@ -119,12 +154,28 @@ function Btn({
     </button>
   );
 }
+// No artwork: a generated monogram tinted from the artist name, never a
+// stock image. Unknown tracks keep the neutral disc.
 function Cover({ t }) {
-  return t.cover ? (
-    <img alt="" src={t.cover} />
-  ) : (
-    <span class="placeholder">
-      <Disc3 />
+  if (t.cover) return <img alt="" src={t.cover} />;
+  if (!t.artist || t.title === "Unavailable")
+    return (
+      <span class="placeholder">
+        <Disc3 />
+      </span>
+    );
+  let hue = 0;
+  for (const ch of t.artist + t.title)
+    hue = (hue * 31 + ch.codePointAt(0)) % 360;
+  const initials = [...t.title.trim()][0] + ([...t.artist.trim()][0] || "");
+  return (
+    <span
+      class="placeholder monogram"
+      style={{ "--hue": hue }}
+      aria-hidden="true"
+      dir="auto"
+    >
+      {initials.toUpperCase()}
     </span>
   );
 }
@@ -199,9 +250,9 @@ function options(t) {
     <>
       <h2>{t.title}</h2>
       <small>
-        {t.format || "Unavailable"} ·{" "}
-        {t.kind === "file" ? "Device file" : t.kind}
+        {t.format || "Unavailable"} · {origin(t)}
       </small>
+      <Credit t={t} />
       <button
         type="button"
         onClick={() => {
@@ -517,6 +568,17 @@ function Footer() {
     </footer>
   );
 }
+function Online({ query }) {
+  const result = useOnline(query);
+  if (query.trim().length < 2) return null;
+  return (
+    <>
+      <Header title="From open catalogues" />
+      <SourceStates result={result} />
+      {result.tracks.length > 0 && <Rows tracks={result.tracks} />}
+    </>
+  );
+}
 function screen(page, id) {
   const all = p.tracks,
     t = find(id || current()),
@@ -527,71 +589,130 @@ function screen(page, id) {
       s.events
         .slice()
         .reverse()
-        .map((e) => e.id),
+        .map((e) => e.id)
+        .filter((id) => s.devSamples || !isSample(id)),
     ),
   ].map(find);
   switch (page) {
     case "home":
       return (
         <>
-          {!s.hidden && (
-            <section class="hero">
-              <strong>
-                <AudioLines size={17} /> DEMO SESSION
-              </strong>
-              <h1>Afterglow</h1>
+          <section class="hero">
+            <strong>
+              <AudioLines size={17} /> STARTER COLLECTION
+            </strong>
+            <h1>Real music, ready to play</h1>
+            {starter.length ? (
               <p>
-                Five original instrumentals ·{" "}
-                {time(demos.reduce((v, x) => v + x.duration, 0))}
+                {starter.length} recordings by{" "}
+                {new Set(starter.map((x) => x.artist)).size} artists ·{" "}
+                {
+                  new Set(
+                    starter
+                      .map((x) => x.language)
+                      .filter((l) => l !== "Instrumental"),
+                  ).size
+                }{" "}
+                languages plus instrumentals · Creative Commons · Curated by
+                Timbra contributors
               </p>
-              <div class="actions">
+            ) : (
+              <p>
+                The starter recordings are not on this device yet. Connect to
+                the internet and rebuild, or add your own music.
+              </p>
+            )}
+            <div class="actions">
+              {starter.length > 0 && (
                 <button
                   type="button"
                   class="light"
-                  onClick={() => play(demos.map((t) => t.id))}
+                  onClick={() => play(starter.map((t) => t.id))}
                 >
                   <Play size={17} fill="currentColor" />
-                  Try the demo
+                  Play the starter collection
                 </button>
-                <button type="button" class="outline" onClick={() => go("add")}>
-                  <Plus size={18} />
-                  Add my music
-                </button>
-              </div>
-            </section>
-          )}
-          {recent.length > 0 && (
+              )}
+              <button type="button" class="outline" onClick={() => go("add")}>
+                <Plus size={18} />
+                Add my music
+              </button>
+            </div>
+            <a class="whence" href="#sources">
+              Where does the music come from?
+            </a>
+          </section>
+          {s.devSamples && (
             <>
-              <Header title="Recently played">
-                <button type="button" onClick={() => go("history")}>
-                  History <ArrowRight size={16} />
+              <Header title="Developer samples">
+                <button
+                  type="button"
+                  onClick={() => play(demos.map((t) => t.id))}
+                >
+                  Play developer samples
                 </button>
               </Header>
-              <Rows tracks={recent.slice(0, 3)} />
+              <p class="calm">
+                Synthesised test tones, not music. Turn off in Settings.
+              </p>
             </>
           )}
-          <Header title="Explore releases">
-            <button type="button" onClick={() => go("search")}>
-              See all <ArrowRight size={16} />
-            </button>
-          </Header>
-          <Cards
-            tracks={[
-              ...new Map(all.map((t) => [release(t), t])).values(),
-            ].slice(0, 5)}
-          />
+          {arrange(
+            [
+              {
+                title: "Continue listening",
+                items: recent.slice(0, 3),
+                min: 1,
+                rows: "history",
+              },
+              {
+                title: "Songs in Indian languages",
+                items: starter.filter((x) => indian.includes(x.language)),
+              },
+              {
+                title: "Instrumental",
+                items: starter.filter((x) => x.language === "Instrumental"),
+              },
+              {
+                title: "From around the world",
+                items: starter.filter(
+                  (x) =>
+                    !indian.includes(x.language) &&
+                    x.language !== "Instrumental",
+                ),
+              },
+              {
+                title: "Up next",
+                items: items.slice(s.q.index + 1, s.q.index + 4),
+                min: 1,
+                rows: "queue",
+              },
+            ],
+            { playable: (x) => x.title !== "Unavailable" && !x.unavailable },
+          ).map((shelf) =>
+            shelf.rows ? (
+              <>
+                <Header title={shelf.title}>
+                  <button type="button" onClick={() => go(shelf.rows)}>
+                    {shelf.rows === "queue" ? "Open queue" : "History"}{" "}
+                    <ArrowRight size={16} />
+                  </button>
+                </Header>
+                <Rows tracks={shelf.items} />
+              </>
+            ) : (
+              <>
+                <Header title={shelf.title} />
+                <Cards tracks={shelf.items.slice(0, 10)} />
+              </>
+            ),
+          )}
           {!all.length && (
             <button type="button" onClick={() => go("add")}>
               Add my music
             </button>
           )}
           {recent.length > 0 && <Picks />}
-          <Header title="Up next">
-            <button type="button" onClick={() => go("queue")}>
-              Open queue <ArrowRight size={16} />
-            </button>
-          </Header>
-          <Rows tracks={items.slice(s.q.index + 1, s.q.index + 4)} />
         </>
       );
     case "add":
@@ -621,7 +742,13 @@ function screen(page, id) {
         <>
           <h1>Search</h1>
           <div class="actions">
-            {["", "title", "artist", "album", "genre"].map((f) => (
+            {[
+              ["", "All"],
+              ["title", "Songs"],
+              ["artist", "Artists"],
+              ["album", "Albums"],
+              ["genre", "Genres"],
+            ].map(([f, label]) => (
               <button
                 type="button"
                 class={filter === f ? "active" : ""}
@@ -630,7 +757,7 @@ function screen(page, id) {
                   p.refresh();
                 }}
               >
-                {f || "All"}
+                {label}
               </button>
             ))}
           </div>
@@ -643,6 +770,7 @@ function screen(page, id) {
               </button>
             ))}
           <Rows tracks={search(all, query, filter)} />
+          <Online query={query} />
         </>
       );
     case "library":
@@ -724,7 +852,23 @@ function screen(page, id) {
       const tracks = all
         .filter((x) => (artist ? x.artist === id : release(t) === release(x)))
         .sort((a, b) => a.disc - b.disc || a.no - b.no);
-      if (!tracks.length) return <p>Unavailable. Reconnect or import again.</p>;
+      if (!tracks.length)
+        return artist ? (
+          <>
+            <section class="detail">
+              <div>
+                <strong>Artist</strong>
+                <h1 dir="auto">{id}</h1>
+                <p>Nothing by this artist can be played here yet.</p>
+              </div>
+            </section>
+            <ArtistInfo name={id} tracks={[]} />
+          </>
+        ) : (
+          <p>
+            This release is not on this device. Reconnect or import it again.
+          </p>
+        );
       return (
         <>
           <section class="detail">
@@ -744,7 +888,7 @@ function screen(page, id) {
                   onClick={() => play(tracks.map((x) => x.id))}
                 >
                   <Play size={17} />
-                  Play release
+                  {artist ? "Play artist" : "Play release"}
                 </button>
                 <button
                   type="button"
@@ -762,7 +906,9 @@ function screen(page, id) {
               </div>
             </div>
           </section>
+          {!artist && <Credit t={t} />}
           <Rows tracks={tracks} />
+          {artist && <ArtistInfo name={id} tracks={tracks} />}
         </>
       );
     }
@@ -897,11 +1043,9 @@ function screen(page, id) {
       return (
         <>
           <h1>Settings</h1>
-          <p>
-            Current tab · {p.starts} playback starts or resumptions · {p.stalls}{" "}
-            stalls · {s.q.items.length} queued
-          </p>
           <Account />
+          <SourceSettings />
+          <BringHistory />
           <Preferences />
           <h2>Streaming quality</h2>
           <p>
@@ -937,21 +1081,32 @@ function screen(page, id) {
           <button
             type="button"
             onClick={() => {
-              s.hidden = !s.hidden;
-              if (s.hidden) {
-                s.q.items = s.q.items.filter((e) => !e.id.startsWith("demo"));
-                s.q.index = 0;
-                s.q.position = 0;
-                load();
-              }
+              s.autoplay = s.autoplay === false;
               save();
             }}
           >
-            {s.hidden ? "Restore demo" : "Remove demo"}
+            Keep playing when the queue ends ·{" "}
+            {s.autoplay === false ? "Off" : "On"}
           </button>
+          <h2>For developers</h2>
+          <button
+            type="button"
+            onClick={() => {
+              s.devSamples = !s.devSamples;
+              save();
+            }}
+          >
+            Developer samples · {s.devSamples ? "On" : "Off"}
+          </button>
+          <p>
+            Synthesised test tones used by automated tests. They are not music
+            and stay hidden while this is off.
+          </p>
           <Mixer />
         </>
       );
+    case "sources":
+      return <WhereFrom />;
     default:
       return (
         <button type="button" onClick={() => go("home")}>
@@ -968,9 +1123,18 @@ function App() {
     ...(p.server || []),
     ...(s.commons ? [commons] : []),
     ...s.files,
-    ...(s.hidden ? [] : demos),
+    ...starter,
+    ...Object.values(s.remote || {}),
+    ...(s.devSamples ? demos : []),
   ];
-  p.index = new Map(p.tracks.map((t) => [t.id, t]));
+  // Lookups still resolve hidden samples and live results, so saved playlists
+  // keep their entries.
+  p.index = new Map(
+    [...demos, ...(p.online?.values() || []), ...p.tracks].map((t) => [
+      t.id,
+      t,
+    ]),
+  );
   const [page = "home", raw] = location.hash.slice(1).split("/");
   let id;
   try {

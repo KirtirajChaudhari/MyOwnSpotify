@@ -1,9 +1,70 @@
+// Case, width and Latin diacritics fold away. Devanagari keeps its vowel
+// signs; nukta forms match their base letter and chandrabindu matches anusvara.
 export const fold = (s) =>
   String(s || "")
     .normalize("NFKD")
-    .replace(/\p{M}/gu, "")
+    .replace(
+      /([\p{Script=Latin}\p{Script=Greek}\p{Script=Cyrillic}])\p{M}+/gu,
+      "$1",
+    )
+    .replace(/़/g, "")
+    .replace(/ँ/g, "ं")
+    .normalize("NFC")
     .toLowerCase()
     .trim();
+
+// Devanagari to a plain Latin spelling. Inherent "a" is added after a
+// consonant unless a vowel sign or virama follows.
+const consonants = Object.fromEntries(
+  [..."कखगघङचछजझञटठडढणतथदधनपफबभमयरलवशषसहळ"].map((c, i) => [
+    c,
+    "k kh g gh n ch chh j jh n t th d dh n t th d dh n p ph b bh m y r l v sh sh s h l".split(
+      " ",
+    )[i],
+  ]),
+);
+const vowels = Object.fromEntries(
+  [..."अआइईउऊऋएऐओऔ"].map((c, i) => [
+    c,
+    "a aa i ii u uu ri e ai o au".split(" ")[i],
+  ]),
+);
+const signs = Object.fromEntries(
+  [..."ािीुूृेैोौंः"].map((c, i) => [
+    c,
+    "aa i ii u uu ri e ai o au n h".split(" ")[i],
+  ]),
+);
+export function romanise(text) {
+  const chars = [...fold(text)];
+  let out = "";
+  chars.forEach((c, i) => {
+    if (consonants[c] !== undefined) {
+      out += consonants[c];
+      const next = chars[i + 1];
+      // Anusvara and visarga follow the inherent vowel rather than replace it.
+      if (next !== "्" && (signs[next] === undefined || "ंः".includes(next)))
+        out += "a";
+    } else out += vowels[c] ?? signs[c] ?? (c === "्" ? "" : c);
+  });
+  return out;
+}
+
+// A lossy consonant skeleton so that spellings such as "Rahman" and
+// "Rehman", or "दिल्ली" and "Dilli", compare equal.
+export function skeleton(text) {
+  return romanise(text)
+    .replace(/ph/g, "f")
+    .replace(/w/g, "v")
+    .replace(/z/g, "j")
+    .replace(/q/g, "k")
+    .replace(/([bcdfgjklmnpqrstvxy])h/g, "$1")
+    .replace(/[aeiou]/g, "")
+    .replace(/[^a-z0-9\s]/g, "")
+    .replace(/(.)\1+/g, "$1")
+    .replace(/\s+/g, " ")
+    .trim();
+}
 function near(a, b) {
   if (a.length < 4 || Math.abs(a.length - b.length) > 1) return false;
   let i = 0;
@@ -22,27 +83,31 @@ function near(a, b) {
 export function search(list, query, field) {
   const q = fold(query);
   if (!q) return list;
+  const sk = skeleton(query);
   return list
     .map((t) => [
       t,
       Math.max(
-        ...(field ? [field] : ["title", "artist", "album", "genre"]).map(
-          (key, i) => {
-            const s = fold(t[key]);
-            return (
-              (s === q
-                ? 100
-                : s.startsWith(q)
-                  ? 70
-                  : s.includes(q)
-                    ? 45
-                    : s.split(/\s+/).some((w) => near(q, w))
-                      ? 20
+        ...(field
+          ? [field]
+          : ["title", "artist", "album", "composer", "lyricist", "genre"]
+        ).map((key, i) => {
+          const s = fold(t[key]);
+          return (
+            (s === q
+              ? 100
+              : s.startsWith(q)
+                ? 70
+                : s.includes(q)
+                  ? 45
+                  : s.split(/\s+/).some((w) => near(q, w))
+                    ? 20
+                    : sk.length >= 2 && skeleton(t[key]).includes(sk)
+                      ? 15
                       : 0) -
-              i * 3
-            );
-          },
-        ),
+            i * 3
+          );
+        }),
       ),
     ])
     .filter((x) => x[1] > 0)

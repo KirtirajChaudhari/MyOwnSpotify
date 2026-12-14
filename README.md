@@ -1,26 +1,36 @@
 # Timbra
 
-Timbra is an open-source music player and self-hosted library. A fresh install plays music right away. It needs no account, subscription, advertising or API key. Bring your own files, mount a home-server collection, or start with the built-in demo.
+Timbra is a free, open-source music player for people who want real music without ads, subscriptions or accounts. It opens with a starter collection of real recordings by real artists, all shared under Creative Commons licences. It searches open music catalogues when you are online, and it plays your own music files in full.
 
-**Status: development preview, version 0.1.0.** Features are not all complete, and none are release-verified. `docs/status.md` is the authoritative record of what has been checked, on which platform, and what is still open.
+**Status: development preview, version 0.1.0, Phase 2 in progress.** Not every feature is finished, and nothing is release-verified. [`docs/status.md`](docs/status.md) records what has actually been checked and what is still open.
 
-![Timbra home screen on a wide display](docs/home-1440.png)
+![Timbra home screen with the starter collection](docs/phase2/evidence/m2/home-1440.png)
 
-<p>
-<img src="docs/home-820.png" alt="Home screen at tablet width" width="320">
-<img src="docs/home-390.png" alt="Home screen at phone width" width="180">
-</p>
+## What you can listen to (honestly)
+
+| You want | What Timbra does |
+| --- | --- |
+| To press Play right away | A starter collection of real recordings (Hindi, Marathi, Tamil, Gujarati, Bhojpuri, Santali, instrumental and more) plays at once, even offline. Every track shows its artist, licence and source. Curated by Timbra contributors; it is not a chart. |
+| To discover new independent music | Search reaches Wikimedia Commons and the Internet Archive's netlabel collection when you are online, and plays openly licensed recordings in full. |
+| Bollywood, Marathi or international chart hits | Those cannot be streamed lawfully by a free open-source app without a licence. If you own them as files, add them with **Add my music** and Timbra plays them in full. Nothing is uploaded. |
+| Your home collection everywhere | Run Timbra on a home server or in Docker and point it at your music folder. |
+
+The coverage report in [`docs/catalogue/coverage.md`](docs/catalogue/coverage.md) gives measured counts per language, including the gaps. The source evaluations are in [`docs/catalogue/sources.md`](docs/catalogue/sources.md). Timbra never takes audio from YouTube, Spotify, JioSaavn or similar services ([decision 0002](docs/decisions/0002-no-unlicensed-streams.md)).
 
 ## Quick start
+
+There is no Windows installer yet. Until then, run Timbra from source.
 
 Prerequisites: [Node.js](https://nodejs.org/) 22.15 or newer and npm. Tested on Windows 11 with Node 22.15.
 
 ```sh
 npm ci        # one-time package download
-npm start     # builds the client, then serves http://127.0.0.1:4173
+npm start     # builds the client, fetches and checks the starter recordings, then serves http://127.0.0.1:4173
 ```
 
-Open <http://127.0.0.1:4173> and press **Try the demo**. Five short original instrumentals play with no network connection. Press **Add my music** to choose audio files. They are copied into this browser's storage on this device and are not uploaded.
+The first build downloads the starter recordings (about 80 MB at most) and checks each file against its SHA-256 checksum. The sources rate-limit downloads, so the first build can take several minutes. Later starts use the files already downloaded.
+
+Open <http://127.0.0.1:4173> and press **Play the starter collection**. Press **Add my music** to choose your own files. They stay in this browser on this device. In Settings you can see each online source, what it receives, and a switch to turn it off.
 
 To stop, press `Ctrl+C`. Stopping keeps all data. To learn where data lives and how to back it up, see [docs/operations.md](docs/operations.md).
 
@@ -35,6 +45,7 @@ The service binds to `127.0.0.1:4173` and mounts your music read-only. For remot
 
 ## What a listener can do today
 
+- Play real starter recordings and search open catalogues, with the licence and source shown for every track.
 - Search across titles, artists, albums and genres. Search ignores accents, tolerates one typo and keeps original scripts.
 - Play, pause, seek, skip, shuffle and repeat (off, one, all). Use Play Next, add to the queue, reorder, remove and clear upcoming. Duplicate entries keep separate identities.
 - After a reload, the queue, current track and position are restored, paused.
@@ -44,7 +55,8 @@ The service binds to `127.0.0.1:4173` and mounts your music read-only. For remot
 - Download permitted tracks for offline playback. Streaming-only sources refuse downloads.
 - Load user-supplied timed lyrics (LRC) with click-to-seek. Timbra does not fetch or scrape lyrics.
 - See a listening history, a yearly recap computed from real playback, and private listening mode.
-- Get recommendations with a stated reason, plus Dismiss, Play less and opt-out.
+- Get recommendations with a stated reason, plus Dismiss, Play less and opt-out. When the queue ends, playback can continue with playable tracks (a setting).
+- Bring playlists and history from another service's data export. Timbra reports what is playable here, what is ambiguous and what is missing.
 - With a server account: index a mounted folder, publish tracks to other members, share playlists with editor or viewer roles, transfer playback between devices, and host listening rooms.
 
 ## Platform status
@@ -111,7 +123,7 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
 
 ## Rights and sources
 
-The software licence does not cover music. The demo tracks and artwork are generated by this repository's scripts. The one external recording is a CC0 file from Wikimedia Commons, which is fetched only when you ask and checked against a fixed hash. Device imports stay local. Only an authorized owner can publish from the server mount. Publishing requires you to confirm you hold the rights, and you can withdraw it. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+The software licence does not cover music. Each starter and open-catalogue recording carries a rights record: licence, source page, attribution, and which operations are allowed (stream, offline, bundling). Only CC0, CC BY and CC BY-SA recordings are bundled or downloadable. The synthesised test tones from 0.1.0 are now developer fixtures, hidden unless Settings → Developer samples is on. Device imports stay local. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and [docs/catalogue/starter-manifest.json](docs/catalogue/starter-manifest.json).
 
 Timbra is an independent project. It is not affiliated with, endorsed by or connected to Spotify or any other streaming service. It does not use their APIs, content or branding.
 

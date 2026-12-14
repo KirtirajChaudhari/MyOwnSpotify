@@ -20,6 +20,7 @@ async function client(name) {
   p.setDefaultTimeout(8500);
   p.on("pageerror", (e) => console.log("error", e.message));
   await p.addInitScript(() => {
+    localStorage.setItem("timbra.devSamples", "1");
     const A = Audio;
     window.Audio = class extends A {
       constructor() {
@@ -36,7 +37,7 @@ async function client(name) {
   });
   assert(r.ok());
   await p.goto(url);
-  await click(p, "Try the demo");
+  await click(p, "Play developer samples");
   await p.waitForFunction(() => a.currentTime > 0.3);
   await click(p, "This device");
   return p;

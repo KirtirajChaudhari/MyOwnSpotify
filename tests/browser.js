@@ -32,6 +32,7 @@ try {
     if (m.type() === "error") console.error(m.text().slice(0, 160));
   });
   await page.addInitScript(() => {
+    localStorage.setItem("timbra.devSamples", "1");
     const connect = AudioNode.prototype.connect;
     AudioNode.prototype.connect = function (out, ...args) {
       if (out instanceof AudioDestinationNode) {
@@ -61,7 +62,7 @@ try {
       return Math.max(...v) > 0.01;
     });
   await page.goto(origin);
-  await page.getByText("Try the demo").waitFor();
+  await page.getByText("Play developer samples").waitFor();
   for (const [w, h] of [
     [390, 844],
     [820, 1024],

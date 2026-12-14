@@ -42,6 +42,7 @@ try {
   page.setDefaultTimeout(5000);
   const origin = "http://127.0.0.1:" + server.address().port + "/";
   await page.addInitScript(() => {
+    localStorage.setItem("timbra.devSamples", "1");
     const old = AudioNode.prototype.connect;
     AudioNode.prototype.connect = function (out, ...args) {
       if (out instanceof AudioDestinationNode) {
@@ -59,14 +60,16 @@ try {
     };
   });
   await page.goto(origin);
-  await page.locator(".light").click();
+  await page.getByRole("button", { name: "Play developer samples" }).click();
   await page.waitForFunction(() => !a.paused && a.currentTime > 0.1);
   const first = [],
     seeks = [];
   for (let i = 0; i < 10; i++) {
     const [ms, seek] = await page.evaluate(async () => {
       const start = performance.now();
-      document.querySelector(".light").click();
+      [...document.querySelectorAll("button")]
+        .find((b) => b.textContent === "Play developer samples")
+        .click();
       await new Promise((resolve, reject) => {
         const poll = () => {
           if (performance.now() - start > 3000)

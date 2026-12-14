@@ -1,0 +1,645 @@
+{
+  "version": 1,
+  "curator": "Curated by Timbra contributors",
+  "retrieved": "2026-12-14",
+  "policy": "CC0, CC BY and CC BY-SA only (brief section 3.3)",
+  "sizeLimitBytes": 83886080,
+  "totalBytes": 80063505,
+  "tracks": [
+    {
+      "id": "st01",
+      "file": "st01.ogg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/be/Dilli_Mein_Ude_Re.ogg",
+      "bytes": 7568337,
+      "sha256": "c537d3240ad37deda35a0dddc88ac76c0e8115221591d19835787d29282ac91c",
+      "title": "Dilli Mein Ude Re",
+      "artist": "Ekta Kala Manch",
+      "album": "Dilli Mein Ude Re",
+      "language": "Hindi",
+      "duration": 312.6537641723356,
+      "format": "OGG",
+      "provider": "commons",
+      "rights": {
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Dilli_Mein_Ude_Re.ogg",
+        "attribution": "Dilli Mein Ude Re · Ekta Kala Manch · CC BY-SA 3.0 · via Wikimedia Commons",
+        "ops": {
+          "stream": true,
+          "cache": true,
+          "offline": true,
+          "redistribute": true,
+          "transform": true,
+          "artwork": true,
+          "lyrics": false
+        }
+      }
+    },
+    {
+      "id": "st02",
+      "file": "st02.ogg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/41/Jan_Satyagraha_Pyaaro_Re.ogg",
+      "bytes": 5368598,
+      "sha256": "355014f637c0de45481bd25bc4621aa0b99986ccd09b61f45af50c525acb0e3b",
+      "title": "Jan Satyagraha Pyaaro Re",
+      "artist": "Ekta Kala Manch",
+      "album": "Jan Satyagraha Pyaaro Re",
+      "language": "Hindi",
+      "duration": 221.88986394557824,
+      "format": "OGG",
+      "provider": "commons",
+      "rights": {
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Jan_Satyagraha_Pyaaro_Re.ogg",
+        "attribution": "Jan Satyagraha Pyaaro Re · Ekta Kala Manch · CC BY-SA 3.0 · via Wikimedia Commons",
+        "ops": {
+          "stream": true,
+          "cache": true,
+          "offline": true,
+          "redistribute": true,
+          "transform": true,
+          "artwork": true,
+          "lyrics": false
+        }
+      }
+    },
+    {
+      "id": "st03",
+      "file": "st03.ogg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Janam_Janam_Udiya.ogg",
+      "bytes": 7776337,
+      "sha256": "d0538774a65c3e7edd83aa9c9a5bac9488c90db77a710263640f7cb3bf66fe03",
+      "title": "Janam Janam Udiya",
+      "artist": "Ekta Kala Manch",
+      "album": "Janam Janam Udiya",
+      "language": "Hindi",
+      "duration": 321.0448752834467,
+      "format": "OGG",
+      "provider": "commons",
+      "rights": {
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Janam_Janam_Udiya.ogg",
+        "attribution": "Janam Janam Udiya · Ekta Kala Manch · CC BY-SA 3.0 · via Wikimedia Commons",
+        "ops": {
+          "stream": true,
+          "cache": true,
+          "offline": true,
+          "redistribute": true,
+          "transform": true,
+          "artwork": true,
+          "lyrics": false
+        }
+      }
+    },
+    {
+      "id": "st04",
+      "file": "st04.opus",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/87/Honge_Kaamyab_Hindi_-_Aao_Milkar_Gaayein.opus",
+      "bytes": 3039709,
+      "sha256": "d60b0f495672fa7ee0eacc28e8b8d61a6fa7dafbac846153bd91962e8f3fec56",
+      "title": "Honge Kaamyab Hindi - Aao Milkar Gaayein",
+      "artist": "NCERT OFFICIAL",
+      "album": "Honge Kaamyab Hindi - Aao Milkar Gaayein",
+      "language": "Hindi",
+      "duration": 193.621,
+      "format": "OGG",
+      "provider": "commons",
+      "rights": {
+        "licence": "CC BY 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Honge_Kaamyab_Hindi_-_Aao_Milkar_Gaayein.opus",
+        "attribution": "Honge Kaamyab Hindi - Aao Milkar Gaayein · NCERT OFFICIAL · CC BY 3.0 · via Wikimedia Commons",
+        "ops": {
+          "stream": true,
+          "cache": true,
+          "offline": true,
+          "redistribute": true,
+          "transform": true,
+          "artwork": true,
+          "lyrics": false
+        }
+      }
+    },
+    {
+      "id": "st05",
+      "file": "st05.oga",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Binbataye_Hindi_pop.oga",
+      "bytes": 4994509,
+      "sha256": "b3fd5f30c2a219503d31b3207d25759fed09e667375bbe080b5ed2b48b0190ba",
+      "title": "Binbataye Hindi pop",
+      "artist": "Gadadharadas",
+      "album": "Binbataye Hindi pop",
+      "language": "Hindi",
+      "duration": 155.95743764172335,
+      "format": "OGG",
+      "provider": "commons",
+      "rights": {
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Binbataye_Hindi_pop.oga",
+        "attribution": "Binbataye Hindi pop · Gadadharadas · CC BY-SA 3.0 · via Wikimedia Commons",
+        "ops": {
+          "stream": true,
+          "cache": true,
+          "offline": true,
+          "redistribute": true,
+          "transform": true,
+          "artwork": true,
+          "lyrics": false
+        }
+      }
+    },
+    {
+      "id": "st06",
+      "file": "st06.ogg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/72/Kirtana_in_Hindi.ogg",
+      "bytes": 2656706,
+      "sha256": "cb5b558078bc07c3c9015cd38a7ce0711e2cc3b0be379e8a0f87606406c56f25",
+      "title": "Kirtana in Hindi",
+      "artist": "Subhashish Panigrahi",
+      "album": "Kirtana in Hindi",
+      "language": "Hindi",
+      "duration": 88.88598639455782,
+      "format": "OGG",
+      "provider": "commons",
+      "rights": {
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Kirtana_in_Hindi.ogg",
+        "attribution": "Kirtana in Hindi · Subhashish Panigrahi · CC BY-SA 3.0 · via Wikimedia Commons",
+        "ops": {
+          "stream": true,
+          "cache": true,
+          "offline": true,
+          "redistribute": true,
+          "transform": true,
+          "artwork": true,
+          "lyrics": false
+        }
+      }
+    },
+    {
+      "id": "st07",
+      "file": "st07.ogg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/da/Bharud_a_marathi_lokgeet.ogg",
+      "bytes": 3285575,
+      "sha256": "fda9b85c066f62577daf339eea7e6c3da770389b491bffe62ee94df7cb45a4b5",
+      "title": "Bharud a marathi lokgeet",
+      "artist": "The open draft",
+      "album": "Bharud a marathi lokgeet",
+      "language": "Marathi",
+      "duration": 106.31979591836735,
+      "format": "OGG",
+      "provider": "commons",
+      "rights": {
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Bharud_a_marathi_lokgeet.ogg",
+        "attribution": "Bharud a marathi lokgeet · The open draft · CC BY-SA 4.0 · via Wikimedia Commons",
+        "ops": {
+          "stream": true,
+          "cache": true,
+          "offline": true,
+          "redistribute": true,
+          "transform": true,
+          "artwork": true,
+          "lyrics": false
+        }
+      }
+    },
+    {
+      "id": "st08",
+      "file": "st08.opus",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/65/Odi_Vilayadu_Paapa_Tamil_-_Aao_Milkar_Gaayein.opus",
+      "bytes": 2955283,
+      "sha256": "07836be889ed0c25adc417b5c211a4a01203d60bfcbbd56549393297902e6fcd",
+      "title": "Odi Vilayadu Paapa Tamil - Aao Milkar Gaayein",
+      "artist": "NCERT OFFICIAL",
+      "album": "Odi Vilayadu Paapa Tamil - Aao Milkar Gaayein",
+      "language": "Tamil",
+      "duration": 198.861,
+      "format": "OGG",
+      "provider": "commons",
+      "rights": {
+        "licence": "CC BY 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Odi_Vilayadu_Paapa_Tamil_-_Aao_Milkar_Gaayein.opus",
+        "attribution": "Odi Vilayadu Paapa Tamil - Aao Milkar Gaayein · NCERT OFFICIAL · CC BY 3.0 · via Wikimedia Commons",
+        "ops": {
+          "stream": true,
+          "cache": true,
+          "offline": true,
+          "redistribute": true,
+          "transform": true,
+          "artwork": true,
+          "lyrics": false
+        }
+      }
+    },
+    {
+      "id": "st09",
+      "file": "st09.ogg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/Paaddup_paadi.ogg",
+      "bytes": 633089,
+      "sha256": "85cab15af1eb8bb66d380131b27f9db97521506906834306363741b006935cf2",
+      "title": "Paaddup paadi",
+      "artist": "Anjali.A.K",
+      "album": "Paaddup paadi",
+      "language": "Tamil",
+      "duration": 76.85804988662132,
+      "format": "OGG",
+      "provider": "commons",
+      "rights": {
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Paaddup_paadi.ogg",
+        "attribution": "Paaddup paadi · Anjali.A.K · CC BY-SA 3.0 · via Wikimedia Commons",
+        "ops": {
+          "stream": true,
+          "cache": true,
+          "offline": true,
+          "redistribute": true,
+          "transform": true,
+          "artwork": true,
+          "lyrics": false
+        }
+      }
+    },
+    {
+      "id": "st10",
+      "file": "st10.ogg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Niraas_Nahi_Hone_Dega_-_Purvanchali-Bhojpuri-Awadhi_Bhajan.ogg",
+      "bytes": 1546117,
+      "sha256": "2b7406f26fab186e1d107917a72d29d0010dc33bda813459d0254e0a8a92bce5",
+      "title": "Niraas Nahi Hone Dega - Purvanchali-Bhojpuri-Awadhi Bhajan",
+      "artist": "Balone21",
+      "album": "Niraas Nahi Hone Dega - Purvanchali-Bhojpuri-Awadhi Bhajan",
+      "language": "Bhojpuri",
+      "duration": 359.375,
+      "format": "OGG",
+      "provider": "commons",
+      "rights": {
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Niraas_Nahi_Hone_Dega_-_Purvanchali-Bhojpuri-Awadhi_Bhajan.ogg",
+        "attribution": "Niraas Nahi Hone Dega - Purvanchali-Bhojpuri-Awadhi Bhajan · Balone21 · CC BY-SA 4.0 · via Wikimedia Commons",
+        "ops": {
+          "stream": true,
+          "cache": true,
+          "offline": true,
+          "redistribute": true,
+          "transform": true,
+          "artwork": true,
+          "lyrics": false
+        }
+      }
+    },
+    {
+      "id": "st11",
+      "file": "st11.ogg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/%E0%AA%95%E0%AA%BE%E0%AA%A8%E0%AB%81%E0%AA%A1%E0%AA%BE%E0%AA%A8%E0%AB%87_%E0%AA%95%E0%AA%B9%E0%AB%80_%E0%AA%95%E0%AA%B9%E0%AB%80_%E0%AA%A5%E0%AA%BE%E0%AA%95%E0%AB%80._%E0%AA%AE%E0%AB%87%E0%AA%B0_%E0%AA%95%E0%AB%87%E0%AA%B6%E0%AA%B5_%E0%AA%AD%E0%AA%97%E0%AA%A4.ogg",
+      "bytes": 2300943,
+      "sha256": "c914f00213dc31a3f6a3d1e2db597f99e398f4615d4a2f816ebfc18f96583e67",
+      "title": "કાનુડાને કહી કહી થાકી. મેર કેશવ ભગત",
+      "artist": "Young India",
+      "album": "કાનુડાને કહી કહી થાકી. મેર કેશવ ભગત",
+      "language": "Gujarati",
+      "duration": 181.5800625,
+      "format": "OGG",
+      "provider": "commons",
+      "rights": {
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:%E0%AA%95%E0%AA%BE%E0%AA%A8%E0%AB%81%E0%AA%A1%E0%AA%BE%E0%AA%A8%E0%AB%87_%E0%AA%95%E0%AA%B9%E0%AB%80_%E0%AA%95%E0%AA%B9%E0%AB%80_%E0%AA%A5%E0%AA%BE%E0%AA%95%E0%AB%80._%E0%AA%AE%E0%AB%87%E0%AA%B0_%E0%AA%95%E0%AB%87%E0%AA%B6%E0%AA%B5_%E0%AA%AD%E0%AA%97%E0%AA%A4.ogg",
+        "attribution": "કાનુડાને કહી કહી થાકી. મેર કેશવ ભગત · Young India · CC BY-SA 4.0 · via Wikimedia Commons",
+        "ops": {
+          "stream": true,
+          "cache": true,
+          "offline": true,
+          "redistribute": true,
+          "transform": true,
+          "artwork": true,
+          "lyrics": false
+        }
+      }
+    },
+    {
+      "id": "st12",
+      "file": "st12.ogg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Dhal_disom_re_thari_bati_%28santali_folk_song%29.ogg",
+      "bytes": 1685845,
+      "sha256": "6c05c62f378d8790a5240c92a21c50419647dfb6a0f34fcb2385f5085b0c9dc4",
+      "title": "Dhal disom re thari bati (santali folk song)",
+      "artist": "Ramjit Tudu",
+      "album": "Dhal disom re thari bati (santali folk song)",
+      "language": "Santali",
+      "duration": 126.25066666666666,
+      "format": "OGG",
+      "provider": "commons",
+      "rights": {
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Dhal_disom_re_thari_bati_(santali_folk_song).ogg",
+        "attribution": "Dhal disom re thari bati (santali folk song) · Ramjit Tudu · CC BY-SA 4.0 · via Wikimedia Commons",
+        "ops": {
+          "stream": true,
+          "cache": true,
+          "offline": true,
+          "redistribute": true,
+          "transform": true,
+          "artwork": true,
+          "lyrics": false
+        }
+      }
+    },
+    {
+      "id": "st13",
+      "file": "st13.ogg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/24/RanjitMakkuniRagaKaushiKanra.ogg",
+      "bytes": 1026801,
+      "sha256": "06adceae303d4d4c40185f4b8f49699d66a88aaee9d27a721af17dd00373560d",
+      "title": "Ranjit Makkuni Raga Kaushi Kanra",
+      "artist": "TheRealRanjitMakkuni",
+      "album": "Ranjit Makkuni Raga Kaushi Kanra",
+      "language": "Instrumental",
+      "duration": 190.984126984127,
+      "format": "OGG",
+      "provider": "commons",
+      "rights": {
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:RanjitMakkuniRagaKaushiKanra.ogg",
+        "attribution": "Ranjit Makkuni Raga Kaushi Kanra · TheRealRanjitMakkuni · CC BY-SA 3.0 · via Wikimedia Commons",
+        "ops": {
+          "stream": true,
+          "cache": true,
+          "offline": true,
+          "redistribute": true,
+          "transform": true,
+          "artwork": true,
+          "lyrics": false
+        }
+      }
+    },
+    {
+      "id": "st14",
+      "file": "st14.ogg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/14/Sitar_sample_yaman.ogg",
+      "bytes": 369996,
+      "sha256": "839b9f67166b0f1d6509c0b84d9041f26af0066583c0af82f18d3f703acf4735",
+      "title": "Sitar sample yaman",
+      "artist": "Tito Dutta",
+      "album": "Sitar sample yaman",
+      "language": "Instrumental",
+      "duration": 103.05675,
+      "format": "OGG",
+      "provider": "commons",
+      "rights": {
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Sitar_sample_yaman.ogg",
+        "attribution": "Sitar sample yaman · Tito Dutta · CC BY-SA 3.0 · via Wikimedia Commons",
+        "ops": {
+          "stream": true,
+          "cache": true,
+          "offline": true,
+          "redistribute": true,
+          "transform": true,
+          "artwork": true,
+          "lyrics": false
+        }
+      }
+    },
+    {
+      "id": "st15",
+      "file": "st15.ogg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Aarti_Puja%2C_Ganpati_Vandana.ogg",
+      "bytes": 690448,
+      "sha256": "c953c8077634f54bd06b563acf8dce18eaa7b33d4bacd0702facc0bf904f0d37",
+      "title": "Aarti Puja, Ganpati Vandana",
+      "artist": "Shri hari om sharan ji",
+      "album": "Aarti Puja, Ganpati Vandana",
+      "language": "Hindi",
+      "duration": 76.4604081632653,
+      "format": "OGG",
+      "provider": "commons",
+      "rights": {
+        "licence": "CC0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source": "https://commons.wikimedia.org/wiki/File:Aarti_Puja,_Ganpati_Vandana.ogg",
+        "attribution": "Aarti Puja, Ganpati Vandana · Shri hari om sharan ji · CC0 · via Wikimedia Commons",
+        "ops": {
+          "stream": true,
+          "cache": true,
+          "offline": true,
+          "redistribute": true,
+          "transform": true,
+          "artwork": true,
+          "lyrics": false
+        }
+      }
+    },
+    {
+      "id": "st16",
+      "file": "st16.ogg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Khung_Taphao_folk_song.ogg",
+      "bytes": 1938495,
+      "sha256": "5e3183f6c8ed9c72e92c95df7fc51c3134ff1ba115728b80938936c25dff0fd9",
+      "title": "Khung Taphao folk song",
+      "artist": "Wichian Khrutthong.",
+      "album": "Khung Taphao folk song",
+      "language": "Thai",
+      "duration": 241.0637641723356,
+      "format": "OGG",
+      "provider": "commons",
+      "rights": {
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Khung_Taphao_folk_song.ogg",
+        "attribution": "Khung Taphao folk song · Wichian Khrutthong. · CC BY-SA 3.0 · via Wikimedia Commons",
+        "ops": {
+          "stream": true,
+          "cache": true,
+          "offline": true,
+          "redistribute": true,
+          "transform": true,
+          "artwork": true,
+          "lyrics": false
+        }
+      }
+    },
+    {
+      "id": "st17",
+      "file": "st17.ogg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Te_nasze_szmur%C5%82y.ogg",
+      "bytes": 1780921,
+      "sha256": "f706ee41d0a2604701c2b9f37804686ac7b3732789fd9853331807d1b1a6a914",
+      "title": "Te nasze szmurły",
+      "artist": "Waldek Zaremba",
+      "album": "Te nasze szmurły",
+      "language": "Polish",
+      "duration": 69.4073469387755,
+      "format": "OGG",
+      "provider": "commons",
+      "rights": {
+        "licence": "CC0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source": "https://commons.wikimedia.org/wiki/File:Te_nasze_szmur%C5%82y.ogg",
+        "attribution": "Te nasze szmurły · Waldek Zaremba · CC0 · via Wikimedia Commons",
+        "ops": {
+          "stream": true,
+          "cache": true,
+          "offline": true,
+          "redistribute": true,
+          "transform": true,
+          "artwork": true,
+          "lyrics": false
+        }
+      }
+    },
+    {
+      "id": "st19",
+      "file": "st19.mp3",
+      "url": "https://archive.org/download/muthalsuvadu/01_-_Nimal_-_Introduction.mp3",
+      "bytes": 1021321,
+      "sha256": "ce988b9061595bc17a63a0239b0a811ccf7d72384200bd0fc89b28cbe6a255da",
+      "title": "Introduction",
+      "artist": "Nimal",
+      "album": "Muthal Suvadu",
+      "language": "Tamil",
+      "duration": 63.83,
+      "format": "MP3 (VBR)",
+      "provider": "archive",
+      "cover": "https://archive.org/services/img/muthalsuvadu",
+      "rights": {
+        "licence": "CC BY 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by/3.0/",
+        "source": "https://archive.org/details/muthalsuvadu",
+        "attribution": "Introduction · Nimal · CC BY 3.0 · via Internet Archive",
+        "ops": {
+          "stream": true,
+          "cache": true,
+          "offline": true,
+          "redistribute": true,
+          "transform": true,
+          "artwork": true,
+          "lyrics": false
+        }
+      }
+    },
+    {
+      "id": "st20",
+      "file": "st20.mp3",
+      "url": "https://archive.org/download/muthalsuvadu/02_-_Arunan_Sindujan_-_Vaallkkaiyil.mp3",
+      "bytes": 4945005,
+      "sha256": "cccb893fba3486bb215c5792b25f60f611352cb7e1e767ea0a3817b511af0d80",
+      "title": "Vaallkkaiyil",
+      "artist": "Arunan, Sindujan",
+      "album": "Muthal Suvadu",
+      "language": "Tamil",
+      "duration": 309.06,
+      "format": "MP3 (VBR)",
+      "provider": "archive",
+      "cover": "https://archive.org/services/img/muthalsuvadu",
+      "rights": {
+        "licence": "CC BY 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by/3.0/",
+        "source": "https://archive.org/details/muthalsuvadu",
+        "attribution": "Vaallkkaiyil · Arunan, Sindujan · CC BY 3.0 · via Internet Archive",
+        "ops": {
+          "stream": true,
+          "cache": true,
+          "offline": true,
+          "redistribute": true,
+          "transform": true,
+          "artwork": true,
+          "lyrics": false
+        }
+      }
+    },
+    {
+      "id": "st21",
+      "file": "st21.mp3",
+      "url": "https://archive.org/download/dmitriy-samoylenko-life-we-dance/01.Holding%20Together.mp3",
+      "bytes": 10690156,
+      "sha256": "c1875c67040ecfd1183dd4f20695825421fd86f47f29a01b1305735ff957caf4",
+      "title": "Holding Together",
+      "artist": "Dmitriy Samoylenko",
+      "album": "Dmitriy Samoylenko - The Life We Dance [USC-WR-1312.0197]",
+      "language": "Instrumental",
+      "duration": 256.55,
+      "format": "MP3 (VBR)",
+      "provider": "archive",
+      "cover": "https://archive.org/services/img/dmitriy-samoylenko-life-we-dance",
+      "rights": {
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "source": "https://archive.org/details/dmitriy-samoylenko-life-we-dance",
+        "attribution": "Holding Together · Dmitriy Samoylenko · CC BY-SA 3.0 · via Internet Archive",
+        "ops": {
+          "stream": true,
+          "cache": true,
+          "offline": true,
+          "redistribute": true,
+          "transform": true,
+          "artwork": true,
+          "lyrics": false
+        }
+      }
+    },
+    {
+      "id": "st22",
+      "file": "st22.mp3",
+      "url": "https://archive.org/download/dmitriy-samoylenko-life-we-dance/02.Pattern%20One.mp3",
+      "bytes": 13789314,
+      "sha256": "35b4b1755ffd0bad6d334dad81f548b43ac2a744e653f629ebee52830a6b1506",
+      "title": "Pattern One",
+      "artist": "Dmitriy Samoylenko",
+      "album": "Dmitriy Samoylenko - The Life We Dance [USC-WR-1312.0197]",
+      "language": "Instrumental",
+      "duration": 334.03,
+      "format": "MP3 (VBR)",
+      "provider": "archive",
+      "cover": "https://archive.org/services/img/dmitriy-samoylenko-life-we-dance",
+      "rights": {
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "source": "https://archive.org/details/dmitriy-samoylenko-life-we-dance",
+        "attribution": "Pattern One · Dmitriy Samoylenko · CC BY-SA 3.0 · via Internet Archive",
+        "ops": {
+          "stream": true,
+          "cache": true,
+          "offline": true,
+          "redistribute": true,
+          "transform": true,
+          "artwork": true,
+          "lyrics": false
+        }
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "ref": "Escape_from_Lhasa",
+      "reason": "size budget reached"
+    },
+    {
+      "ref": "Geo-Sync Deluxe",
+      "reason": "size budget reached"
+    },
+    {
+      "ref": "Apollo",
+      "reason": "size budget reached"
+    },
+    {
+      "ref": "01 Reliable Source",
+      "reason": "size budget reached"
+    },
+    {
+      "ref": "02 Tall Oak Tree",
+      "reason": "size budget reached"
+    }
+  ]
+}
