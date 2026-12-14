@@ -1,6 +1,7 @@
 import { peerClient, feedKey } from "./feed.js";
 import { describe, federated, recheck } from "./providers.js";
 import { artist } from "./metadata.js";
+import { subsonic } from "./subsonic.js";
 import { liveService } from "./live.js";
 import { Worker } from "node:worker_threads";
 import { parseCookie, stringifySetCookie } from "cookie";
@@ -122,6 +123,10 @@ export function api(
     if (path === "catalog/artist" && !write) {
       check(session || !secure, 401, "Sign in again");
       return json(res, await artist(url.searchParams.get("name")));
+    }
+    if (path.startsWith("subsonic/stream/") && !write) {
+      check(session || !secure, 401, "Sign in again");
+      return subsonic.stream(req, res, decodeURIComponent(path.slice(16)));
     }
     if (path === "catalog/check" && !write) {
       check(session || !secure, 401, "Sign in again");

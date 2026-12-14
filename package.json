@@ -27,7 +27,9 @@
     "catalogue": "node tests/catalogue.js",
     "catalogue:live": "node tests/catalogue.js --live",
     "starter": "node scripts/starter.js",
-    "sample": "node scripts/sample-sources.js"
+    "sample": "node scripts/sample-sources.js",
+    "subsonic": "node tests/subsonic.js",
+    "bench:scan": "node scripts/bench-scan.js"
   },
   "dependencies": {
     "cookie": "2.0.2",

@@ -1,0 +1,110 @@
+{
+  "date": "2026-12-14T09:51:47.039Z",
+  "archiveNetlabelItemsPermissive": 4001,
+  "rows": [
+    {
+      "language": "Hindi",
+      "commonsKeywordHits": 4476,
+      "commonsPlayableInFirst50": 43,
+      "commonsPlayableBundleable": 13,
+      "archiveItemsLanguageField": 0,
+      "archiveItemsKeyword": 1
+    },
+    {
+      "language": "Marathi",
+      "commonsKeywordHits": 17102,
+      "commonsPlayableInFirst50": 12,
+      "commonsPlayableBundleable": 9,
+      "archiveItemsLanguageField": 0,
+      "archiveItemsKeyword": 0
+    },
+    {
+      "language": "Tamil",
+      "commonsKeywordHits": 28039,
+      "commonsPlayableInFirst50": "error: Source unavailable",
+      "commonsPlayableBundleable": "error: Source unavailable",
+      "archiveItemsLanguageField": 0,
+      "archiveItemsKeyword": 4
+    },
+    {
+      "language": "Telugu",
+      "commonsKeywordHits": "error: Source unavailable",
+      "commonsPlayableInFirst50": 28,
+      "commonsPlayableBundleable": 1,
+      "archiveItemsLanguageField": 0,
+      "archiveItemsKeyword": 0
+    },
+    {
+      "language": "Bengali",
+      "commonsKeywordHits": 7846,
+      "commonsPlayableInFirst50": 50,
+      "commonsPlayableBundleable": 5,
+      "archiveItemsLanguageField": 0,
+      "archiveItemsKeyword": 0
+    },
+    {
+      "language": "Kannada",
+      "commonsKeywordHits": 3683,
+      "commonsPlayableInFirst50": 12,
+      "commonsPlayableBundleable": 9,
+      "archiveItemsLanguageField": 0,
+      "archiveItemsKeyword": 0
+    },
+    {
+      "language": "Malayalam",
+      "commonsKeywordHits": 65949,
+      "commonsPlayableInFirst50": 34,
+      "commonsPlayableBundleable": 27,
+      "archiveItemsLanguageField": 0,
+      "archiveItemsKeyword": 0
+    },
+    {
+      "language": "Gujarati",
+      "commonsKeywordHits": 1767,
+      "commonsPlayableInFirst50": 27,
+      "commonsPlayableBundleable": 22,
+      "archiveItemsLanguageField": 0,
+      "archiveItemsKeyword": 0
+    },
+    {
+      "language": "Punjabi",
+      "commonsKeywordHits": 7383,
+      "commonsPlayableInFirst50": 14,
+      "commonsPlayableBundleable": 5,
+      "archiveItemsLanguageField": 0,
+      "archiveItemsKeyword": 0
+    },
+    {
+      "language": "Odia",
+      "commonsKeywordHits": 142117,
+      "commonsPlayableInFirst50": 17,
+      "commonsPlayableBundleable": 14,
+      "archiveItemsLanguageField": 0,
+      "archiveItemsKeyword": 0
+    },
+    {
+      "language": "Bhojpuri",
+      "commonsKeywordHits": 142,
+      "commonsPlayableInFirst50": 6,
+      "commonsPlayableBundleable": 4,
+      "archiveItemsLanguageField": 0,
+      "archiveItemsKeyword": 0
+    },
+    {
+      "language": "English",
+      "commonsKeywordHits": 4474124,
+      "commonsPlayableInFirst50": 41,
+      "commonsPlayableBundleable": 24,
+      "archiveItemsLanguageField": 133,
+      "archiveItemsKeyword": 22
+    },
+    {
+      "language": "Spanish",
+      "commonsKeywordHits": 30026,
+      "commonsPlayableInFirst50": 42,
+      "commonsPlayableBundleable": 32,
+      "archiveItemsLanguageField": 21,
+      "archiveItemsKeyword": 9
+    }
+  ]
+}

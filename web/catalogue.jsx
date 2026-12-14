@@ -3,8 +3,10 @@
 import { useEffect, useState } from "preact/hooks";
 import { state as s, p, request, save } from "./player.js";
 
-export const defaultSources = ["commons", "archive"];
+// Unconfigured sources are ignored by the server, so all can default on.
+export const defaultSources = ["commons", "archive", "jamendo", "subsonic"];
 const names = {
+  subsonic: "Your server",
   commons: "Wikimedia Commons",
   archive: "Internet Archive",
   jamendo: "Jamendo",

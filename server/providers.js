@@ -2,6 +2,7 @@
 // their rights record. Only operator-fixed hosts are contacted.
 import { createHash } from "node:crypto";
 import { check } from "./http.js";
+import { subsonic } from "./subsonic.js";
 
 const contact = process.env.TIMBRA_CONTACT || "self-hosted instance";
 export const userAgent = `Timbra/0.1.0 (open-source music player; ${contact})`;
@@ -161,6 +162,9 @@ const commons = {
     const licence = m.LicenseShortName?.value || "";
     // Short clips are mostly pronunciations or effects, not music.
     if (!i || !(i.duration >= 45) || /^File:(LL-|[A-Z][a-z]-)/.test(p.title))
+      return null;
+    // Field recordings: xeno-canto ids or a Latin species name first.
+    if (/\bXC\d{4,}\b|^File:[A-Z][a-z]+ [a-z]+( [a-z]+)? - /.test(p.title))
       return null;
     if (!i.url.startsWith("https://upload.wikimedia.org/")) return null;
     const title = p.title
@@ -345,7 +349,7 @@ const jamendo = {
   },
 };
 
-export const providers = [commons, archive, jamendo];
+export const providers = [commons, archive, jamendo, subsonic];
 
 // Recheck one recording at the moment of use. Returns the current track with
 // its rights, or a reason it can no longer be played here.

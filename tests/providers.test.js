@@ -65,6 +65,16 @@ test("Commons rights records follow the bundling policy", () => {
   );
 });
 
+test("field recordings are not offered as music", () => {
+  const bird = "File:Nycticorax nycticorax - Black-crowned Night Heron.ogg";
+  assert.equal(commons.track(page(bird, "CC BY-SA 4.0")), null);
+  assert.equal(
+    commons.track(page("File:Robin XC497154.mp3", "CC BY 4.0")),
+    null,
+  );
+  assert.ok(commons.track(page("File:Jazz at the park.ogg", "CC BY 4.0")));
+});
+
 test("licence URLs map to short names", () => {
   assert.equal(
     licenceName("http://creativecommons.org/licenses/by-sa/3.0/"),

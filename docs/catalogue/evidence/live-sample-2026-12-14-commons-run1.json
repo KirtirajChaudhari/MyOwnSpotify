@@ -1,0 +1,288 @@
+{
+  "date": "2026-12-14T09:45:17.119Z",
+  "seed": 20261214,
+  "count": 25,
+  "sources": {
+    "commons": {
+      "queries": [
+        "jazz",
+        "night",
+        "rock",
+        "voice",
+        "song"
+      ],
+      "pool": 86,
+      "sampled": 25,
+      "failed": 20,
+      "failureRate": 0.8,
+      "rows": [
+        {
+          "id": "wc-64752071",
+          "title": "Cool Rock (ISRC USUAN1100279)",
+          "artist": "Kevin MacLeod",
+          "licence": "CC BY 3.0",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/2/20/Cool_Rock_%28ISRC_USUAN1100279%29.mp3",
+          "duration": 209.3794375,
+          "ok": true,
+          "decoded": 209.37,
+          "maxDb": 0,
+          "seconds": 1.3
+        },
+        {
+          "id": "wc-140853266",
+          "title": "Ein Schifflein sah ich fahren",
+          "artist": "CommanderEzze",
+          "licence": "CC BY 4.0",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Ein_Schifflein_sah_ich_fahren.webm",
+          "duration": 143.061,
+          "ok": true,
+          "decoded": 143.03,
+          "maxDb": -7.4,
+          "seconds": 2.231
+        },
+        {
+          "id": "wc-83204157",
+          "title": "Nycticorax nycticorax - Black-crowned Night Heron XC481741",
+          "artist": "Jens Loose",
+          "licence": "CC BY-SA 4.0",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Nycticorax_nycticorax_-_Black-crowned_Night_Heron_XC481741.mp3",
+          "duration": 48.691652958616835,
+          "ok": true,
+          "decoded": 48.66,
+          "maxDb": -17.3,
+          "seconds": 1.312
+        },
+        {
+          "id": "wc-80317990",
+          "title": "Cole Porter’s “I Love You” - JMC, Han's Piano Edition",
+          "artist": "Jason M. C., Han",
+          "licence": "CC BY-SA 4.0",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/4/42/Cole_Porter%E2%80%99s_%E2%80%9CI_Love_You%E2%80%9D_-_JMC%2C_Han%27s_Piano_Edition.ogg",
+          "duration": 65.1740589569161,
+          "ok": false,
+          "decoded": 1.02,
+          "maxDb": -50.7,
+          "seconds": 3.107,
+          "error": "silent or truncated"
+        },
+        {
+          "id": "wc-16228463",
+          "title": "Rock and roll - ukázka",
+          "artist": "Matouš Dřízhal",
+          "licence": "CC BY-SA 3.0",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Rock_and_roll_-_uk%C3%A1zka.ogg",
+          "duration": 127.08569160997732,
+          "ok": false,
+          "decoded": 0.25,
+          "maxDb": -26.8,
+          "seconds": 2.937,
+          "error": "silent or truncated"
+        },
+        {
+          "id": "wc-52570831",
+          "title": "Acoustic Jazz Quartet no1 (exploration)",
+          "artist": "Claude Reid",
+          "licence": "CC BY-SA 4.0",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/5/59/Acoustic_Jazz_Quartet_no1_%28exploration%29.flac",
+          "duration": 105.86297052154195,
+          "ok": false,
+          "error": "Error opening input files: Server returned 429 Too Many Requests"
+        },
+        {
+          "id": "wc-107018313",
+          "title": "Silent Night (1990) - Singing Sergeants - United States Air Force Band",
+          "artist": "Composition: Franz Xaver Guber; Lyrics: John F. Young; Performance: United States Air Force Band, Concert Band; Recordin",
+          "licence": "Public domain",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Silent_Night_%281990%29_-_Singing_Sergeants_-_United_States_Air_Force_Band.mp3",
+          "duration": 115.909625,
+          "ok": false,
+          "error": "Error opening input files: Server returned 429 Too Many Requests"
+        },
+        {
+          "id": "wc-103872319",
+          "title": "What'll we do, when the wattle blooms again?",
+          "artist": "Stoneham, Reginald 1879-1942",
+          "licence": "Public domain",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/What%27ll_we_do%2C_when_the_wattle_blooms_again%3F.mid",
+          "duration": 169.20000000000002,
+          "ok": true,
+          "decoded": 169.66,
+          "maxDb": -3,
+          "seconds": 1.502
+        },
+        {
+          "id": "wc-107441712",
+          "title": "Change My Mind - Max Impact - United States Air Force Band",
+          "artist": "Composition: Matthew G. Ascione; Lyrics: Matthew G. Ascione; Performance: United States Air Force Band, Max Impact; Reco",
+          "licence": "Public domain",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Change_My_Mind_-_Max_Impact_-_United_States_Air_Force_Band.mp3",
+          "duration": 207.5515,
+          "ok": false,
+          "error": "Error opening input files: Server returned 429 Too Many Requests"
+        },
+        {
+          "id": "wc-153669734",
+          "title": "Mokka Music - Exotic Jam (Psychedelic 70s Rock - Exotic Psychedelic Rock Jam)",
+          "artist": "Mokka - No Copyright Music",
+          "licence": "CC BY 3.0",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/9/9c/MokkaMusic_-_Exotic_Jam_%28Psychedelic_70s_Rock_-_Exotic_Psychedelic_Rock_Jam%29.ogg",
+          "duration": 265.5666213151927,
+          "ok": false,
+          "error": "Error opening input files: Server returned 429 Too Many Requests"
+        },
+        {
+          "id": "wc-64756441",
+          "title": "Sax, Rock, and Roll (ISRC USUAN1100086)",
+          "artist": "Kevin MacLeod",
+          "licence": "CC BY 3.0",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/7/70/Sax%2C_Rock%2C_and_Roll_%28ISRC_USUAN1100086%29.mp3",
+          "duration": 204.72165,
+          "ok": false,
+          "error": "Error opening input files: Server returned 429 Too Many Requests"
+        },
+        {
+          "id": "wc-56975322",
+          "title": "(KARAOKE) - DÉJATE LLEVAR - i Leo Vlogs y Dalas Review",
+          "artist": "iLeoVlogs , Dalas Review , Christian Villanueva (musical producer) and Kaos Producción (Creator of the base)",
+          "licence": "CC BY-SA 3.0",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/e/e3/%28KARAOKE%29_-_D%C3%89JATE_LLEVAR_-_iLeoVlogs_y_DalasReview.ogg",
+          "duration": 167.40861678004535,
+          "ok": false,
+          "error": "Error opening input files: Server returned 429 Too Many Requests"
+        },
+        {
+          "id": "wc-107670350",
+          "title": "Lv 0 20210719130358 19-07-21 13-13-19-706",
+          "artist": "Trường THPT Nguyễn Thượng Hiền, Đà Nẵng",
+          "licence": "CC BY-SA 4.0",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Lv_0_20210719130358_19-07-21_13-13-19-706.wav",
+          "duration": 98.53863945578232,
+          "ok": false,
+          "error": "Error opening input files: Server returned 429 Too Many Requests"
+        },
+        {
+          "id": "wc-128445150",
+          "title": "I Sing a Song of the Saints of God (Grand Isle)",
+          "artist": "Melodie: John Henry Hopkins (1861-1945); setting & sound file: Rabanus Flavus (Peter Gerloff)",
+          "licence": "CC0",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/c/c4/I_Sing_a_Song_of_the_Saints_of_God_%28Grand_Isle%29.mid",
+          "duration": 71.624928375,
+          "ok": false,
+          "error": "Error opening input files: Server returned 429 Too Many Requests"
+        },
+        {
+          "id": "wc-106957685",
+          "title": "O Holy Night - Concert Band - United States Air Force Heritage of America Band",
+          "artist": "Composition: Adolphe Adam; Arrangement: Lawrence Odom; Adaptation: MSgt Aldo Forte; Performance: United States Air Force",
+          "licence": "Public domain",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/8/87/O_Holy_Night_-_Concert_Band_-_United_States_Air_Force_Heritage_of_America_Band.mp3",
+          "duration": 253.2418125,
+          "ok": false,
+          "error": "Error opening input files: Server returned 429 Too Many Requests"
+        },
+        {
+          "id": "wc-154945263",
+          "title": "Wikipedia - Human voice (spoken by AI voice)",
+          "artist": "Authors of the Wikipedia article (also the AI tools - see SoniTranslate readme)",
+          "licence": "Public domain",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/8/86/Wikipedia_-_Human_voice_%28spoken_by_AI_voice%29.mp3",
+          "duration": 744.8816930566926,
+          "ok": false,
+          "error": "Error opening input files: Server returned 429 Too Many Requests"
+        },
+        {
+          "id": "wc-88872930",
+          "title": "Punk Rock Opera - 10 - Acetate",
+          "artist": "Punk Rock Opera",
+          "licence": "CC BY 4.0",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/4/46/Punk_Rock_Opera_-_10_-_Acetate.ogg",
+          "duration": 134.1759863945578,
+          "ok": false,
+          "error": "Error opening input files: Server returned 429 Too Many Requests"
+        },
+        {
+          "id": "wc-94973347",
+          "title": "Complex-numbers--inevitability-french",
+          "artist": "Complex Numbers group",
+          "licence": "CC BY-SA 4.0",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/9/97/Complex-numbers--inevitability-french.opus",
+          "duration": 324.0410625,
+          "ok": false,
+          "error": "Error opening input files: Server returned 429 Too Many Requests"
+        },
+        {
+          "id": "wc-138167824",
+          "title": "Synth Of The Night (DEMO)",
+          "artist": "AmericanLightRoad",
+          "licence": "CC BY-SA 4.0",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/5/53/Synth_Of_The_Night_%28DEMO%29.wav",
+          "duration": 89.57873015873015,
+          "ok": false,
+          "error": "Error opening input files: Server returned 429 Too Many Requests"
+        },
+        {
+          "id": "wc-172622974",
+          "title": "Jazz at the park",
+          "artist": "Manwithmetalpig",
+          "licence": "CC0",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/0/03/Jazz_at_the_park.ogg",
+          "duration": 205.72114583333334,
+          "ok": true,
+          "decoded": 205.72,
+          "maxDb": -0.4,
+          "seconds": 2.603
+        },
+        {
+          "id": "wc-52417656",
+          "title": "George Hrab Voice",
+          "artist": "Sgerbic",
+          "licence": "CC BY-SA 4.0",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/3/39/George_Hrab_Voice.oga",
+          "duration": 53.499433106575964,
+          "ok": false,
+          "error": "Error opening input files: Server returned 429 Too Many Requests"
+        },
+        {
+          "id": "wc-52571380",
+          "title": "Smooth Jazz Ballad no1 (accompagnement)",
+          "artist": "Claude Reid",
+          "licence": "CC BY-SA 4.0",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Smooth_Jazz_Ballad_no1_%28accompagnement%29.flac",
+          "duration": 212.57124716553287,
+          "ok": false,
+          "error": "Error opening input files: Server returned 429 Too Many Requests"
+        },
+        {
+          "id": "wc-49869369",
+          "title": "Night Wolves Sofia Press Conference",
+          "artist": "Иван",
+          "licence": "CC BY-SA 4.0",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Night_Wolves_Sofia_Press_Conference.ogg",
+          "duration": 2758.0604081632655,
+          "ok": false,
+          "error": "Error opening input files: Server returned 429 Too Many Requests"
+        },
+        {
+          "id": "wc-28193030",
+          "title": "DÉJATE LLEVAR Videoclip - i Leo Vlogs y Dalas Review",
+          "artist": "i Leo Vlogs , Dalas Review , Christian Villanueva (musical productor) and Kaos Producción (Creator of the base).",
+          "licence": "CC BY-SA 3.0",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/7/78/D%C3%89JATE_LLEVAR_Videoclip_-_iLeoVlogs_y_DalasReview.ogg",
+          "duration": 160.39183673469387,
+          "ok": false,
+          "error": "Error opening input files: Server returned 429 Too Many Requests"
+        },
+        {
+          "id": "wc-64727963",
+          "title": "Jazz Brunch (ISRC USUAN1700074)",
+          "artist": "Kevin MacLeod",
+          "licence": "CC BY 3.0",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Jazz_Brunch_%28ISRC_USUAN1700074%29.mp3",
+          "duration": 323.10859375,
+          "ok": false,
+          "error": "Error opening input files: Server returned 429 Too Many Requests"
+        }
+      ]
+    }
+  }
+}

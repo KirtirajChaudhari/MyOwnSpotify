@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-14T09:51:52.195Z",
+  "files": 50000,
+  "hardware": {
+    "cpus": 12,
+    "model": "AMD Ryzen 5 5600H with Radeon Graphics         ",
+    "memoryGb": 17
+  },
+  "node": "v22.15.0",
+  "generateSeconds": 37.245,
+  "runs": [
+    {
+      "label": "first scan",
+      "added": 50000,
+      "unchanged": 0,
+      "errors": 0,
+      "duplicates": 0,
+      "seconds": 135.296,
+      "filesPerSecond": 370,
+      "peakRssMb": 138
+    },
+    {
+      "label": "rescan unchanged",
+      "added": 0,
+      "unchanged": 50000,
+      "errors": 0,
+      "duplicates": 0,
+      "seconds": 47.3,
+      "filesPerSecond": 1057,
+      "peakRssMb": 457
+    }
+  ],
+  "rows": 50000,
+  "duplicatesCreated": 0
+}

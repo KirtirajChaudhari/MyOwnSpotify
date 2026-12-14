@@ -29,8 +29,10 @@ const synthetic = [
 // loopback still works, every external host fails or hangs.
 const realFetch = globalThis.fetch;
 let external = "live";
+const attempts = [];
 globalThis.fetch = (url, init) => {
   const host = new URL(String(url)).hostname;
+  attempts.push(host);
   if (["127.0.0.1", "localhost"].includes(host) || external === "live")
     return realFetch(url, init);
   if (external === "withdrawn")
@@ -355,6 +357,37 @@ try {
       "ms",
     );
     assert(local < 1500, "local results within budget");
+    await context.close();
+  }
+
+  // B20: switching a source off stops every request to it.
+  {
+    external = "fail";
+    const { page, context } = await open();
+    await page.goto(origin + "/#settings");
+    const box = page.getByRole("checkbox", { name: /Wikimedia Commons/ });
+    await box.uncheck();
+    attempts.length = 0;
+    await page.getByLabel("Search music").fill("folk dance");
+    await page
+      .getByText("Internet Archive ·")
+      .first()
+      .waitFor({ timeout: 15000 });
+    await page.waitForTimeout(500);
+    assert(
+      !attempts.some((h) => h.endsWith("wikimedia.org")),
+      "no Commons requests",
+    );
+    assert(
+      attempts.some((h) => h.endsWith("archive.org")),
+      "Internet Archive still asked",
+    );
+    assert.equal(await page.getByText("Wikimedia Commons ·").count(), 0);
+    console.log(
+      "B20 Commons off: 0 requests to wikimedia.org;",
+      attempts.length,
+      "requests to other hosts",
+    );
     await context.close();
   }
 

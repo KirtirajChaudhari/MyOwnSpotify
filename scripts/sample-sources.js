@@ -35,7 +35,22 @@ const words = [
   "live",
 ];
 
+// Before decoding, wait as long as the source asks if it is rate limiting.
+async function politely(url) {
+  for (let attempt = 0; attempt < 6; attempt++) {
+    const r = await fetch(url, {
+      headers: { "user-agent": userAgent, range: "bytes=0-0" },
+    }).catch(() => null);
+    await r?.body?.cancel();
+    if (r?.status !== 429) return;
+    const wait = Math.min(900, Number(r.headers.get("retry-after")) || 120);
+    console.log(`rate limited, waiting ${wait} s as the source asks`);
+    await new Promise((ok) => setTimeout(ok, wait * 1000));
+  }
+}
+
 async function decode(t) {
+  await politely(t.url);
   const started = Date.now();
   try {
     const { stderr } = await run(

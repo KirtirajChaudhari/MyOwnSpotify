@@ -4,67 +4,81 @@ Development preview 0.1.0, now in Phase 2. This file is a log of observations. I
 
 Status words follow brief Section 5: planned · implemented/unverified · locally-verified · live-verified · device-verified · listener-verified · failing · blocked. Claims from 0.1.0 that were not rerun are marked **unverified (0.1.0 claim)**.
 
-Environment: Windows 11 10.0.26300, Node 22.15.0, npm 11.19, Chrome 159.0.8154.58, FFmpeg 8.1.2, Docker 29.4.2. There is no Android SDK, Xcode or physical mobile device. Baseline logs are in `docs/phase2/evidence/baseline/`. The audit is in `docs/phase2/audit.md`.
+Environment: Windows 11 10.0.26300, Node 22.15.0, npm 11.19, Chrome 159.0.8154.58, FFmpeg 8.1.2, Docker 29.4.2. There is no Android SDK, Xcode or physical mobile device. Baseline logs are in `docs/phase2/evidence/baseline/`. The audit is in `docs/phase2/audit.md`. Phase 2 work is on the local branch `phase2`; the baseline is tagged `phase2-baseline`. Nothing has been pushed.
 
-**Highest Phase 2 milestone verified in sequence: P2-M0.** Highest original milestone verified in sequence: M1.
+**Highest Phase 2 milestone verified in sequence: P2-M0.** P2-M1 has open items, and P2-M2 is blocked on a third full-track source. Highest original milestone verified in sequence: M1.
 
 ## Phase 2 milestones
 
 | Milestone | State | Evidence or blocker |
 | --- | --- | --- |
-| P2-M0 audit and baseline | locally-verified | `docs/phase2/audit.md`, baseline logs, local tag `phase2-baseline` |
-| P2-M1 research and provider evaluation | implemented/unverified: repository metadata measured; architecture notes not verified in code | `docs/research/competitive-analysis.md`, `docs/catalogue/sources.md`, `docs/decisions/0001`, `0002` |
-| P2-M2 real catalogue live | in progress. 2 of 3 required full-track sources live; the third (Jamendo) needs the owner's client ID | `server/providers.js`, `scripts/starter.js`, `tests/catalogue.js`, `docs/catalogue/evidence/` |
-| P2-M3 to P2-M8 | planned | — |
+| P2-M0 audit and baseline | locally-verified | `docs/phase2/audit.md`, baseline logs, tag `phase2-baseline` |
+| P2-M1 research and provider evaluation | implemented/unverified | Repository metadata was measured, but the architecture notes were not verified in code. REA was not run in Phase 2. See `docs/research/competitive-analysis.md`, `docs/catalogue/sources.md` and `docs/decisions/0001`–`0003`. |
+| P2-M2 real catalogue live | **blocked**: 2 of the required 3 full-track sources are live | Commons and Internet Archive are live. Jamendo needs the owner's client ID; Audius terms could not be read. Every other M2 item is evidenced below. |
+| P2-M3 catalogue model, 50k library, connectors, history import | implemented/unverified in part | B04–B07 and B14 are unit-tested. The scanner does not yet use the new name and text handling at scale (B08). There are no Subsonic or Jellyfin connectors (B15). |
+| P2-M4 to P2-M8 | planned. Partial pieces: shelf rules (B18, unit), keep playing (L9), relevance set | — |
+
+## P2-M2 evidence (2026-12-14)
+
+| Item | State | Evidence |
+| --- | --- | --- |
+| Starter collection | locally-verified | 21 real recordings, 17 artists, 8 languages plus instrumentals, 80.1 MB, licences CC0/BY/BY-SA only. Built with `npm run starter -- --refresh`; checksums are verified at build. See `docs/catalogue/starter-manifest.json` and `docs/catalogue/evidence/starter-refresh.log`. |
+| Internet Archive full tracks | live-verified 2026-12-14 | 25 random tracks decoded end to end. 2 failed, a failure rate of 8%. `evidence/live-sample-2026-12-14-archive.json` |
+| Wikimedia Commons full tracks | live: browser playback of starter files fetched from Commons. 25-track sample **running** | `evidence/sample-commons.log` (pending) |
+| Jamendo | implemented/unverified | Unit test with an authored fixture. No key configured. |
+| Synthetic content removed (B03) | locally-verified | `tests/catalogue.js`; a 0.1.0 install migration keeps the user's data |
+| B01, B02, B09, B10, B11, B12 | locally-verified | `docs/phase2/evidence/m2/catalogue.log`, `npm run catalogue` |
+| B13 mainstream artist page | live-verified 2026-12-14 (MusicBrainz and Wikipedia) | `npm run catalogue:live`, `m2/artist-mainstream.png` |
+| Coverage report | Internet Archive and the first two Commons rows measured; full rerun running | `docs/catalogue/coverage.md` |
+| Real-content screenshots | captured at 1440 and 390 px | `docs/phase2/evidence/m2/` |
 
 ## Listener criteria
 
 | ID | Criterion | State | Evidence or gap |
 | --- | --- | --- | --- |
-| L1 | Windows install to first sound in ≤ 5 min without a terminal | failing | No installer. The unpacked Electron folder runs. Not timed on a clean machine. |
-| L2 | First run online shows real artists, and real music plays within two clicks | failing | Home shows only synthetic demos (`screens/home-1440.png`) |
-| L3 | First run offline plays real starter recordings | failing | No real starter set exists |
-| L4 | A library of 1,000+ files looks complete | planned | Scanner has no artist splitting, folder art or mojibake handling |
-| L5 | Partial, misspelt or romanised search | failing | Accent folding and a one-edit typo match only. No transliteration. |
-| L6 | Artist page with sourced bio and discography | failing | Lists local tracks only. Its button reads "Play release". |
-| L7 | Discovery shelves of real content | failing | One shelf of synthetic releases |
-| L8 | Like, save, follow, playlists and import from another service | implemented/unverified | Like, follow and playlists work locally. No import from other services. |
-| L9 | Playback continues after the queue ends | planned | Queue stops at its end |
-| L10 | Trust: no dead buttons and no invented numbers | failing | Developer telemetry and jargon in Settings and Now Playing (audit "Misleading") |
+| L1 | Windows install to first sound in ≤ 5 min without a terminal | failing | No installer yet |
+| L2 | First run online: real artists; real music within two clicks | locally-verified | B01: one click plays "Dilli Mein Ude Re" by Ekta Kala Manch, with decoded output signal |
+| L3 | First run offline plays real starter recordings | locally-verified with external network blocked (B02); cold launch with the server unreachable not yet tested with the starter set | `tests/catalogue.js` |
+| L4 | A library of 1,000+ files looks complete | implemented/unverified | Artist splitting with a protected list (B06) and mojibake repair (B07) are in `shared/names.js` and used by tag reading. Not yet tested at scale. No folder art. |
+| L5 | Partial, misspelt or romanised search | locally-verified on an authored set | 132 queries: MRR 0.985, Recall@5 0.985; cross-script 0.90 (`tests/relevance.test.js`). The set was authored alongside the algorithm, so these numbers are optimistic. |
+| L6 | Artist page with sourced bio and discography | live-verified for one mainstream artist | B13. No artist images yet (monograms only). |
+| L7 | Discovery shelves of real content | implemented/unverified | Starter shelves follow the shelf rules (B18 unit test). One language shelf shows on a fresh install. |
+| L8 | Like, save, follow, playlists, import from another service | implemented/unverified | Import with a match report (B14 unit test) |
+| L9 | Playback continues after the queue ends | locally-verified | `tests/catalogue.js` L9 |
+| L10 | Trust: no dead buttons, no invented numbers | implemented/unverified | Telemetry line removed. Every unavailable item explains why. No automated dead-control audit yet. |
 
 ## Platforms
 
 | Target | State | Evidence |
 | --- | --- | --- |
-| Web, Chrome on Windows | locally-verified for playback mechanics with synthetic and local files | `verify.log` |
-| Self-hosted server and Docker | locally-verified: build, health, backup and restore into a clean container | `docker-*.log`, `container-restore.log` |
-| Windows desktop (Electron, unpacked, unsigned) | locally-verified smoke test: 44.65 s decoded, nonzero PCM | `desktop-smoke.log` |
-| Linux desktop | unverified (0.1.0 claim). It ran with the Chromium sandbox disabled. | — |
+| Web, Chrome on Windows | locally-verified | `verify.log`, `m2/catalogue.log` |
+| Self-hosted server and Docker | locally-verified at baseline. Docker image not rebuilt since the starter change. | `docker-*.log`, `container-restore.log` |
+| Windows desktop (Electron, unpacked, unsigned) | locally-verified smoke test at baseline | `desktop-smoke.log` |
+| Linux desktop | unverified (0.1.0 claim) | — |
 | macOS desktop and iOS | blocked: needs a macOS host | — |
 | Android | JavaScript bundle locally-verified. Native build blocked: no Android SDK. | `mobile-bundle.log` |
 
-## Original regression cases (rerun 2026-12-14 unless marked)
+## Regression suite
 
 | Case | State | Where |
 | --- | --- | --- |
-| A01 | locally-verified, synthetic demo only. The Phase 2 definition (a real starter track) is failing. | `tests/browser.js` |
-| A02 to A14 | locally-verified | `verify.log`, `container-restore.log` |
-| A15 | blocked: needs a native device | — |
-
-Measured on loopback (`verify.log`): transfer gap 78 ms; position error 0.13 s; room drift 0.07 s; search p95 16.4 ms at 10k synthetic rows; first signal p95 19.8 ms; seek p95 5.2 ms.
-
-Recommendations: on 120 synthetic items, the baseline scored recall 0.104 against 0 for TF-IDF, so the baseline stays active. These results say nothing about real listening quality.
-
-These 0.1.0 items were not rerun and stay **unverified (0.1.0 claim)**: the Linux smoke test, the `package.py` and `clean_check.py` archives, and `npm run live`.
+| A01 (Phase 2 definition: real starter track, licence shown) | locally-verified | B01 and B02 in `tests/catalogue.js` |
+| A02–A14 | locally-verified 2026-12-14 (rerun after the Phase 2 changes) | `npm test`, e2e, media, offline, multi, publishing, quality |
+| A15 | blocked: native device | — |
+| B01–B03, B09–B12, L9 | locally-verified | `tests/catalogue.js` |
+| B04, B05, B06, B07, B14, B18 | locally-verified (unit, authored fixtures) | `tests/*.test.js` |
+| B13 | live-verified | `npm run catalogue:live` |
+| B08, B15, B16, B17, B19, B20 | planned | — |
 
 ## Next executable task
 
-Start P2-1 and P2-2. Evaluate the terms of the full-track open sources, write `docs/catalogue/sources.md`, and get one real recording by a real artist from a live open source playing on Home with attribution and a decoded-audio test.
+When the background run finishes, record the Commons sample and the full coverage table in `coverage.md`. Then continue with P2-M3: wire `shared/names.js` into the scanner with a fixture library (B06/B07 through the scanner), then the 50k-track scan benchmark (B08), then the Subsonic connector against a disposable Navidrome container (B15).
 
 ## Owner decisions pending
 
-- Approve the provisional MIT licence and its copyright line.
-- Choose a private security contact.
-- Optional keys you register yourself, such as a Jamendo client ID.
-- The location of your music folder.
-- Whether an Android device is available.
+- **Jamendo client ID** (needed to close P2-M2 with three sources): register at devportal.jamendo.com and set `JAMENDO_CLIENT_ID` on the server. Alternatively, read https://audius.co/legal/api-terms in a browser and say whether it allows third-party streaming.
+- Read the live Internet Archive terms at archive.org/about/terms.php and confirm (evidence so far is a 2024 snapshot).
+- Starter size budget: 80 MB is proposed.
+- Approve the provisional MIT licence and its copyright line. Choose a private security contact.
+- The location of your music folder, and whether an Android device is available.
+- The listening session: `docs/phase2/listener-acceptance.md`.
