@@ -15,8 +15,10 @@ Environment: Windows 11 10.0.26300, Node 22.15.0, npm 11.19, Chrome 159.0.8154.5
 | P2-M0 audit and baseline | locally-verified | `docs/phase2/audit.md`, baseline logs, tag `phase2-baseline` |
 | P2-M1 research and provider evaluation | implemented/unverified | Repository metadata was measured, but the architecture notes were not verified in code. REA was not run in Phase 2. See `docs/research/competitive-analysis.md`, `docs/catalogue/sources.md` and `docs/decisions/0001`–`0003`. |
 | P2-M2 real catalogue live | **blocked**: 2 of the required 3 full-track sources are live | Commons and Internet Archive are live. Jamendo needs the owner's client ID; Audius terms could not be read. Every other M2 item is evidenced below. |
-| P2-M3 catalogue model, 50k library, connectors, history import | implemented/unverified in part | B04–B07 and B14 are unit-tested. The scanner does not yet use the new name and text handling at scale (B08). There are no Subsonic or Jellyfin connectors (B15). |
-| P2-M4 to P2-M8 | planned. Partial pieces: shelf rules (B18, unit), keep playing (L9), relevance set | — |
+| P2-M3 catalogue model, 50k library, connectors, history import | implemented/unverified: most gates have evidence | B04–B08, B13–B15 pass (below). Open: no Jellyfin connector, no separate entity tables (artist, release, recording, credit) in SQLite yet, no artwork from folders. |
+| P2-M4 search, Home, onboarding, radio | implemented/unverified in part | Relevance set and B18 pass; L9 keep-playing passes. No onboarding and no radio seeded from a track. |
+| P2-M5 redesign, gapless, loudness | implemented/unverified in part | B17 passes. B16 gapless not implemented. No design direction document or redesign yet. |
+| P2-M6 to P2-M8 | planned | No installer, no Android SDK, no first-owner wizard, no 0.1.0 server upgrade test (B19). |
 
 ## P2-M2 evidence (2026-12-14)
 
@@ -24,12 +26,12 @@ Environment: Windows 11 10.0.26300, Node 22.15.0, npm 11.19, Chrome 159.0.8154.5
 | --- | --- | --- |
 | Starter collection | locally-verified | 21 real recordings, 17 artists, 8 languages plus instrumentals, 80.1 MB, licences CC0/BY/BY-SA only. Built with `npm run starter -- --refresh`; checksums are verified at build. See `docs/catalogue/starter-manifest.json` and `docs/catalogue/evidence/starter-refresh.log`. |
 | Internet Archive full tracks | live-verified 2026-12-14 | 25 random tracks decoded end to end. 2 failed, a failure rate of 8%. `evidence/live-sample-2026-12-14-archive.json` |
-| Wikimedia Commons full tracks | live: browser playback of starter files fetched from Commons. 25-track sample **running** | `evidence/sample-commons.log` (pending) |
+| Wikimedia Commons full tracks | live: starter files fetched from Commons and played. Sample run 1: 5 of 5 completed decodes passed; 20 of 25 refused or cut off with HTTP 429. Paced run 2 **running** | `evidence/live-sample-2026-12-14-commons-run1.json`, `evidence/sample-commons.log` |
 | Jamendo | implemented/unverified | Unit test with an authored fixture. No key configured. |
 | Synthetic content removed (B03) | locally-verified | `tests/catalogue.js`; a 0.1.0 install migration keeps the user's data |
 | B01, B02, B09, B10, B11, B12 | locally-verified | `docs/phase2/evidence/m2/catalogue.log`, `npm run catalogue` |
 | B13 mainstream artist page | live-verified 2026-12-14 (MusicBrainz and Wikipedia) | `npm run catalogue:live`, `m2/artist-mainstream.png` |
-| Coverage report | Internet Archive and the first two Commons rows measured; full rerun running | `docs/catalogue/coverage.md` |
+| Coverage report | measured for 13 languages; two Commons cells failed on rate limits and are marked "error" | `docs/catalogue/coverage.md` |
 | Real-content screenshots | captured at 1440 and 390 px | `docs/phase2/evidence/m2/` |
 
 ## Listener criteria
@@ -66,13 +68,21 @@ Environment: Windows 11 10.0.26300, Node 22.15.0, npm 11.19, Chrome 159.0.8154.5
 | A02–A14 | locally-verified 2026-12-14 (rerun after the Phase 2 changes) | `npm test`, e2e, media, offline, multi, publishing, quality |
 | A15 | blocked: native device | — |
 | B01–B03, B09–B12, L9 | locally-verified | `tests/catalogue.js` |
-| B04, B05, B06, B07, B14, B18 | locally-verified (unit, authored fixtures) | `tests/*.test.js` |
-| B13 | live-verified | `npm run catalogue:live` |
-| B08, B15, B16, B17, B19, B20 | planned | — |
+| B04, B05, B14, B18 | locally-verified (unit, authored fixtures) | `tests/*.test.js` |
+| B06, B07 | locally-verified through the real scanner with hand-built ID3v2.3 tags | `tests/scan.test.js` |
+| B08 | locally-verified: 50,000 generated files, first scan 139 s (360 files/s, peak RSS 140 MB), rescan 62 s with 0 duplicates (peak RSS 158 MB, down from 457 MB) | `docs/phase2/evidence/m3/scan-50000.json`, Ryzen 5 5600H, Node 22.15 |
+| B13 | live-verified 2026-12-14 | `npm run catalogue:live` |
+| B15 | locally-verified against a disposable Navidrome 0.65.0 container: search, decoded playback, 206 ranges, no credentials in the browser | `npm run subsonic`, `m3/subsonic.log` |
+| B17 | locally-verified: −6.1 and −29.0 LUFS fixtures play at −18.0 LUFS (sine calibration, test tones only) | `npm run loudness`, `m5/loudness.json` |
+| B20 | locally-verified: Commons off → 0 requests to wikimedia.org | `tests/catalogue.js` |
+| B16, B19 | planned | — |
 
 ## Next executable task
 
-When the background run finishes, record the Commons sample and the full coverage table in `coverage.md`. Then continue with P2-M3: wire `shared/names.js` into the scanner with a fixture library (B06/B07 through the scanner), then the 50k-track scan benchmark (B08), then the Subsonic connector against a disposable Navidrome container (B15).
+1. When the paced Commons sample (run 2, `docs/catalogue/evidence/sample-commons.log`) finishes, record its failure rate in `coverage.md`.
+2. B16 gapless playback: hand over between two media elements on the same graph, then measure the boundary gap with a split continuous tone.
+3. P2-M3 entity tables (artist, release, recording, credit) as a new migration, with B19 (upgrade from a 0.1.0 data directory and roll back).
+4. P2-9 design direction, then P2-10 Windows installer.
 
 ## Owner decisions pending
 
