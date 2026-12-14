@@ -29,7 +29,8 @@
     "starter": "node scripts/starter.js",
     "sample": "node scripts/sample-sources.js",
     "subsonic": "node tests/subsonic.js",
-    "bench:scan": "node scripts/bench-scan.js"
+    "bench:scan": "node scripts/bench-scan.js",
+    "loudness": "node tests/loudness.js"
   },
   "dependencies": {
     "cookie": "2.0.2",

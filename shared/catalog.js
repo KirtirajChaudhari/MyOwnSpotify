@@ -54,6 +54,11 @@ export function tags(id, { common: c, format: f }, name) {
       : undefined,
     albumArtist: clean(c.albumartist, artist, "albumArtist"),
     ...(flags.length && { flags }),
+    // ReplayGain, when the file carries it.
+    trackGain: c.replayGainTrackGain?.dB,
+    trackPeak: c.replayGainTrackPeak?.ratio,
+    albumGain: c.replayGainAlbumGain?.dB,
+    albumPeak: c.replayGainAlbumPeak?.ratio,
     disc: c.disk?.no || 1,
     no: c.track?.no || 1,
     genre: c.genre?.[0],

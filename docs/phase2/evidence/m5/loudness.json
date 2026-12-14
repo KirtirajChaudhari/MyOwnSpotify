@@ -1,0 +1,16 @@
+{
+  "target": -18,
+  "browser": "159.0.8154.58",
+  "results": {
+    "Loud fixture": {
+      "sourceLufs": -6.1,
+      "gainDb": -11.9,
+      "outputLufs": -18.00748182158297
+    },
+    "Quiet fixture": {
+      "sourceLufs": -29,
+      "gainDb": 11,
+      "outputLufs": -18.031201680093606
+    }
+  }
+}

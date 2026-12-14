@@ -1088,6 +1088,17 @@ function screen(page, id) {
             Keep playing when the queue ends ·{" "}
             {s.autoplay === false ? "Off" : "On"}
           </button>
+          <button
+            type="button"
+            onClick={() => {
+              s.normalise = s.normalise === false;
+              save();
+              effects();
+            }}
+          >
+            Even out loudness (ReplayGain) ·{" "}
+            {s.normalise === false ? "Off" : "On"}
+          </button>
           <h2>For developers</h2>
           <button
             type="button"

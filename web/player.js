@@ -74,6 +74,7 @@ let timer,
   revision = 0,
   audio,
   ctx,
+  norm,
   source,
   url,
   gain,
@@ -116,10 +117,28 @@ export function notice(text) {
   }, 4000);
   p.refresh();
 }
+// Loudness normalisation from ReplayGain tags. Album gain is used while
+// neighbouring queue entries share the album; peaks cap the gain so the
+// adjustment never clips. Without tags the gain stays at 0 dB.
+export function loudness(t) {
+  if (state.normalise === false || !t) return 1;
+  const near = [state.q.index - 1, state.q.index + 1]
+    .map((i) => find(state.q.items[i]?.id))
+    .some((x) => x.album && x.album === t.album);
+  const album = near && t.albumGain != null;
+  const db = album ? t.albumGain : t.trackGain;
+  if (db == null) return 1;
+  const peak = album ? t.albumPeak : t.trackPeak;
+  const linear = 10 ** (db / 20);
+  return peak > 0 ? Math.min(linear, 1 / peak) : linear;
+}
 export function effects() {
   if (!source) return;
   source.disconnect();
-  let head = source;
+  norm.disconnect();
+  source.connect(norm);
+  norm.gain.value = loudness(find(current()));
+  let head = norm;
   if (state.enabled) {
     head.connect(gain);
     head = bands.at(-1);
@@ -144,6 +163,7 @@ function connect() {
   if (!window.AudioContext || !audio) return;
   if (!ctx) {
     ctx = new AudioContext();
+    norm = ctx.createGain();
     gain = ctx.createGain();
     let head = gain;
     bands = frequencies.map((f) => {
