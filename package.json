@@ -1,0 +1,45 @@
+{
+  "name": "timbra-music",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.15"
+  },
+  "scripts": {
+    "build": "node scripts/build.js",
+    "start": "npm run build && node server/main.js",
+    "test": "node --test --test-timeout=30000 tests/*.test.js",
+    "e2e": "node tests/browser.js",
+    "media": "node tests/media.js",
+    "offline": "node tests/recovery.js",
+    "multi": "node tests/multi.js",
+    "quality": "node tests/quality.js",
+    "evaluate": "node scripts/evaluate.js",
+    "live": "node scripts/live.js",
+    "lint": "biome lint --diagnostic-level=error web shared server scripts tests desktop",
+    "typecheck": "tsc",
+    "format": "prettier --write web server scripts shared tests desktop mobile/index.js mobile/prepare.cjs package.json",
+    "check": "prettier --check web server scripts shared tests desktop mobile/index.js mobile/prepare.cjs package.json && npm run lint && npm run typecheck",
+    "verify": "npm run build && npm run check && npm test && npm run e2e && npm run media && npm run offline && npm run multi && node tests/publishing.js && npm run quality && npm run evaluate",
+    "desktop": "npm run build && node node_modules/electron/install.js && node scripts/desktop.js"
+  },
+  "dependencies": {
+    "cookie": "2.0.2",
+    "idb-keyval": "6.3.0",
+    "lucide-preact": "1.91.0",
+    "music-metadata": "13.5.1",
+    "preact": "11.3.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@biomejs/biome": "2.6.11",
+    "@types/node": "22.20.8",
+    "electron": "45.7.0",
+    "esbuild": "0.28.2",
+    "playwright": "1.66.0",
+    "prettier": "3.10.3",
+    "typescript": "7.0.2"
+  }
+}

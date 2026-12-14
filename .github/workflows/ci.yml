@@ -1,0 +1,105 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.15.0
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run check
+      - run: npm audit --audit-level=high
+      - run: python scripts/package.py --check
+      - run: npm test
+
+  browser:
+    runs-on: ubuntu-latest
+    env:
+      BROWSER: chromium
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.15.0
+          cache: npm
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+      - run: npm run e2e
+      - run: node tests/media.js
+      - run: node tests/multi.js
+      - run: node tests/recovery.js
+      - run: node tests/publishing.js
+      - run: node tests/quality.js
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-evidence
+          path: |
+            docs/home-*.png
+            artifacts/*.png
+            artifacts/*.json
+
+  package:
+    needs: test
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.15.0
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: node node_modules/electron/install.js
+      - name: Unsigned desktop package
+        shell: bash
+        run: |
+          dir=$(node scripts/desktop.js | tail -1)
+          name=$(basename "$dir")
+          tar -czf "$name-unsigned.tar.gz" -C "$(dirname "$dir")" "$name"
+          node -e "const c=require('node:crypto'),f=require('node:fs');const n=process.argv[1];console.log(c.createHash('sha256').update(f.readFileSync(n)).digest('hex')+'  '+n)" "$name-unsigned.tar.gz" > "$name-unsigned.tar.gz.sha256"
+          node -e "for(const [k,v] of Object.entries(require('./package-lock.json').packages))if(k&&!v.dev)console.log(k.replace(/.*node_modules\//,''),v.version,v.license)" > dependency-inventory.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: desktop-${{ matrix.os }}
+          path: |
+            *-unsigned.tar.gz
+            *-unsigned.tar.gz.sha256
+            dependency-inventory.txt
+
+  mobile-bundle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.15.0
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            mobile/package-lock.json
+      - run: npm ci && npm run build
+      - working-directory: mobile
+        run: npm ci && npm run bundle

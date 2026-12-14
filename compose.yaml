@@ -1,0 +1,23 @@
+services:
+  timbra:
+    build: .
+    ports: ["127.0.0.1:4173:4173"]
+    environment:
+      MEDIA_ROOT: /media
+      MEDIA_OWNER: ${MEDIA_OWNER:-}
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-}
+      FEED_SECRET: ${FEED_SECRET:-}
+      PEER_ORIGIN: ${PEER_ORIGIN:-}
+      PEER_SECRET: ${PEER_SECRET:-}
+    volumes:
+      - library:/data
+      - ${MEDIA_PATH:-./media}:/media:ro
+    read_only: true
+    cap_drop: [ALL]
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:4173/health').then(r=>process.exit(r.ok?0:1))"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+volumes:
+  library:

@@ -1,0 +1,1 @@
+{"compilerOptions":{"allowJs":true,"checkJs":true,"strict":false,"skipLibCheck":true,"module":"NodeNext","target":"ES2023","noEmit":true,"types":["node"]},"include":["shared/**/*.js","shared/globals.d.ts","server/http.js","server/store.js","server/live.js","server/feed.js"]}

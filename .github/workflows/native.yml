@@ -1,0 +1,48 @@
+name: Native development builds
+on: [workflow_dispatch]
+permissions:
+  contents: read
+env:
+  EXPO_NO_TELEMETRY: "1"
+jobs:
+  mobile:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            platform: android
+          - os: macos-latest
+            platform: ios
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.22.0
+      - uses: actions/setup-java@v4
+        if: matrix.platform == 'android'
+        with:
+          distribution: temurin
+          java-version: "17"
+      - run: npm ci && npm run build
+      - working-directory: mobile
+        run: |
+          npm ci
+          node prepare.cjs
+          npx expo prebuild --platform ${{ matrix.platform }} --no-install
+      - if: matrix.platform == 'android'
+        working-directory: mobile/android
+        run: ./gradlew assembleDebug
+      - if: matrix.platform == 'ios'
+        working-directory: mobile/ios
+        run: |
+          pod install
+          xcodebuild -workspace Timbra.xcworkspace -scheme Timbra -configuration Debug -sdk iphonesimulator -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: timbra-dev-${{ matrix.platform }}
+          if-no-files-found: error
+          path: |
+            mobile/android/app/build/outputs/apk/debug/*.apk
+            mobile/ios/build/Build/Products/Debug-iphonesimulator/*.app

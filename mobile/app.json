@@ -1,0 +1,1 @@
+{"expo":{"name":"Timbra","slug":"timbra","version":"0.1.0","scheme":"timbra","platforms":["android","ios"],"android":{"package":"org.timbra.preview"},"ios":{"bundleIdentifier":"org.timbra.preview","supportsTablet":true},"plugins":[["expo-audio",{"enableBackgroundPlayback":true,"recordAudioAndroid":false,"microphonePermission":false}]]}}

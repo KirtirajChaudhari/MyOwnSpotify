@@ -1,0 +1,11 @@
+*
+!package*.json
+!web
+!public
+!scripts
+!server
+!shared
+!desktop
+!LICENSE
+!THIRD_PARTY_NOTICES.md
+!docs/dependency-licenses.txt

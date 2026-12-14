@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.data/
+.env*
+!.env.example
+artifacts/
+*.log
+tmp/
+playwright-report/
+*.sqlite*
+mobile/.expo/
+mobile/samples/
+mobile/android/
+mobile/ios/
+media/
