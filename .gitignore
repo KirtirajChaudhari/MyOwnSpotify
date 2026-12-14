@@ -14,3 +14,7 @@ mobile/android/
 mobile/ios/
 media/
 .cache/
+
+# Agent briefs, kept locally only
+Open_Music_Codex_Master_Prompt.md
+Timbra_Phase2_Codex_Master_Prompt.md
