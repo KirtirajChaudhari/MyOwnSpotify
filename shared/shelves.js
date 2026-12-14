@@ -3,7 +3,7 @@
 // Shelves are processed in order, so earlier shelves keep their items.
 export function arrange(
   shelves,
-  { min = 6, maxPerItem = 2, playable = () => true } = {},
+  { min = 6, maxPerItem = 2, playable = (t) => t != null } = {},
 ) {
   const used = new Map();
   const out = [];
